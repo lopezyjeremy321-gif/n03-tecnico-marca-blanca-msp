@@ -1,0 +1,40 @@
+{
+ "fecha": "2026-12-02",
+ "entregables_marca_blanca": {
+  "tipos": 4,
+  "idiomas": 2,
+  "html": 8,
+  "pdf": 8,
+  "con_nombre_del_tecnico": 0,
+  "con_aviso_de_no_certificacion": 8
+ },
+ "calculadora_es": {
+  "unico": "US$0",
+  "mes": "US$2.000",
+  "rec": "Retainer desde US$1.500 al mes (hasta 45 h)."
+ },
+ "franja_horas_cubiertas_por_zona": {
+  "Santo Domingo": 10,
+  "New York": 10,
+  "Madrid": 10
+ },
+ "axe_violaciones_total": 0,
+ "paginas_x_modos": 8,
+ "movil_sin_scroll_horizontal": true,
+ "errores_js": 0,
+ "pruebas": {
+  "ejecutadas": 11,
+  "ok": true,
+  "saltadas": 0
+ },
+ "criterios": {
+  "8_entregables_sin_rastro_del_tecnico": true,
+  "aviso_en_todos": true,
+  "calculadora_funciona": true,
+  "franja_10_horas_por_zona": true,
+  "axe_0": true,
+  "movil_ok": true,
+  "sin_errores_js": true,
+  "pruebas_ok": true
+ }
+}

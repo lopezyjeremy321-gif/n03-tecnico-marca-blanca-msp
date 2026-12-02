@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /alta/
+Disallow: /es/alta/
+Sitemap: https://n03-tecnico-marca-blanca-msp.vercel.app/sitemap.xml

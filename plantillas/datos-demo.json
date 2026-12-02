@@ -1,0 +1,42 @@
+{
+ "demo": true,
+ "cliente": "Inmobiliaria Los Haitises (demo)",
+ "dominio": "loshaitises-demo.test",
+ "periodo": "2026-11",
+ "fecha": "2026-12-01",
+ "informe_mensual": {
+  "correo": {"dmarc_actual": "p=quarantine", "siguiente": "p=reject", "fecha_siguiente": "2026-12-15", "aprobados_pct": 99.2, "remitentes_nuevos": 1},
+  "superficie": {"activos": 14, "nuevos": 2, "resueltos": 1, "abiertos": 3},
+  "m365": {"usuarios": 23, "sin_mfa": 1, "reenvio_externo": 0},
+  "tickets": {"cerrados": 6, "horas": 7.5},
+  "hallazgos": [
+   {"sev": "alta", "es": "La conexión TLS de portal.loshaitises-demo.test caduca en 9 días", "en": "TLS for portal.loshaitises-demo.test expires in 9 days", "paso_es": "Renovar y activar la renovación automática", "paso_en": "Renew and enable automatic renewal"},
+   {"sev": "media", "es": "Nuevo subdominio visible: staging.loshaitises-demo.test (sin HSTS)", "en": "New visible subdomain: staging.loshaitises-demo.test (no HSTS)", "paso_es": "Confirmar con el cliente si debe ser público", "paso_en": "Confirm with the client whether it should be public"},
+   {"sev": "media", "es": "1 cuenta sin MFA (contabilidad)", "en": "1 account without MFA (accounting)", "paso_es": "Registrar MFA antes del 2026-12-10", "paso_en": "Enroll MFA before 2026-12-10"},
+   {"sev": "resuelto", "es": "Registro DNS colgado de un sitio antiguo, eliminado", "en": "Dangling DNS record for an old site, removed", "paso_es": "No requiere acción", "paso_en": "No action needed"}
+  ]
+ },
+ "dmarc": {
+  "etapas": [["p=none", "2026-10-01"], ["p=quarantine pct=25", "2026-10-22"], ["p=quarantine", "2026-11-12"], ["p=reject", "2026-12-15"]],
+  "remitentes": [["Microsoft 365", "Microsoft 365", "SPF + DKIM", "SPF + DKIM"], ["Mailchimp", "Mailchimp", "DKIM (dominio propio)", "DKIM (own domain)"], ["Facturación (proveedor CRM)", "Invoicing (CRM provider)", "SPF + DKIM", "SPF + DKIM"], ["Formulario web", "Web form", "SPF vía Microsoft 365", "SPF via Microsoft 365"]],
+  "aprobados_pct": 99.2, "dias_medidos": 14
+ },
+ "m365": [
+  ["MFA para todos los usuarios", "MFA for all users", "pendiente"],
+  ["Administradores globales: 2 o menos, con cuentas separadas", "Global admins: 2 or fewer, separate accounts", "ok"],
+  ["Autenticación heredada bloqueada", "Legacy authentication blocked", "ok"],
+  ["Sin reglas de reenvío a dominios externos", "No forwarding rules to external domains", "ok"],
+  ["Registro de auditoría unificado activo", "Unified audit log enabled", "ok"],
+  ["Enlaces de uso compartido 'cualquiera' limitados", "'Anyone' sharing links restricted", "no"],
+  ["Directivas antiphishing y Safe Links", "Anti-phishing and Safe Links policies", "ok"],
+  ["Copia de seguridad de buzones y OneDrive probada", "Mailbox and OneDrive backup tested", "pendiente"]
+ ],
+ "horas": [
+  ["2026-11-03", "CITP-4411", "Inventario de remitentes y SPF", "Sender inventory and SPF", 1.5],
+  ["2026-11-06", "CITP-4419", "Alta de DKIM para Mailchimp", "DKIM setup for Mailchimp", 0.75],
+  ["2026-11-12", "CITP-4411", "DMARC a p=quarantine y revisión de informes", "DMARC to p=quarantine and report review", 1.0],
+  ["2026-11-18", "CITP-4440", "Revisión de Microsoft 365", "Microsoft 365 review", 2.5],
+  ["2026-11-25", "CITP-4452", "Informe de superficie del mes", "Monthly surface report", 1.0],
+  ["2026-11-28", "CITP-4460", "Ticket: reglas de buzón compartido", "Ticket: shared mailbox rules", 0.75]
+ ]
+}

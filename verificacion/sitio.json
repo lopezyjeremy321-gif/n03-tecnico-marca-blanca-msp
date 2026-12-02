@@ -1,0 +1,71 @@
+{
+ "axe": {
+  "/msp-partners/ light": [],
+  "/es/socios-msp/ light": [],
+  "/es/alta/ light": [],
+  "/alta/ light": [],
+  "/msp-partners/ dark": [],
+  "/es/socios-msp/ dark": [],
+  "/es/alta/ dark": [],
+  "/alta/ dark": []
+ },
+ "movil_sin_scroll_horizontal /msp-partners/": true,
+ "movil_sin_scroll_horizontal /es/socios-msp/": true,
+ "movil_sin_scroll_horizontal /es/alta/": true,
+ "movil_sin_scroll_horizontal /alta/": true,
+ "calculadora": {
+  "en": {
+   "inicial": {
+    "unico": "US$1,500",
+    "mes": "US$720",
+    "rec": "20-hour block (US$750, valid 90 days)."
+   },
+   "con_30_informes_y_20_horas": {
+    "unico": "US$0",
+    "mes": "US$2,000",
+    "rec": "Retainer from US$1,500/month (up to 45 h)."
+   }
+  },
+  "es": {
+   "inicial": {
+    "unico": "US$1.500",
+    "mes": "US$720",
+    "rec": "Bloque de 20 horas (US$750, válido 90 días)."
+   },
+   "con_30_informes_y_20_horas": {
+    "unico": "US$0",
+    "mes": "US$2.000",
+    "rec": "Retainer desde US$1.500 al mes (hasta 45 h)."
+   }
+  }
+ },
+ "errores_js": [],
+ "franja": [
+  {
+   "zona": "Santo Domingo",
+   "horas_cubiertas": 10,
+   "rango": "08–18"
+  },
+  {
+   "zona": "New York",
+   "horas_cubiertas": 10,
+   "rango": "07–17"
+  },
+  {
+   "zona": "Madrid",
+   "horas_cubiertas": 10,
+   "rango": "13–23"
+  }
+ ],
+ "muestras_pdf": {
+  "cierre-dmarc-en.pdf": true,
+  "cierre-dmarc-es.pdf": true,
+  "hoja-horas-en.pdf": true,
+  "hoja-horas-es.pdf": true,
+  "informe-mensual-en.pdf": true,
+  "informe-mensual-es.pdf": true,
+  "revision-m365-en.pdf": true,
+  "revision-m365-es.pdf": true
+ },
+ "axe_total": 0
+}
