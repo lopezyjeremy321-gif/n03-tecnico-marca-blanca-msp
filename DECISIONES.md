@@ -14,3 +14,20 @@
 | 2026-12-02 | Fuentes: Sora 700, Instrument Sans 400/700, IBM Plex Mono 400 (OFL-1.1), de Fontsource 5.x vía jsDelivr, servidas desde el propio sitio. | Combinación no usada en otros proyectos; permiso de descargas abiertas de Jeremy (2026-12-02). ~64 KB en total. |
 | 2026-12-02 | Tampoco se usa el término de certificación para TLS («la conexión TLS caduca»). | Regla de Jeremy: ninguna palabra de certificar ni de garantizar en forma de promesa. `PROHIBIDAS` en `tests/test_marca_blanca.py` las busca en todo el repo. |
 | 2026-12-02 | NDA y acuerdo son **plantillas** marcadas para revisar con abogado; los firma solo Jeremy. | No damos asesoría legal; firmar está prohibido sin aprobación. |
+
+## 2026-12-02 · Precios aprobados y Creem
+
+- **Precios aprobados por delegación**: Jeremy delegó la aprobación en el chat el 2026-12-02 («sé tú el juez»). Se aprueban los precios ya publicados; se revisan tras el primer cliente real con horas medidas.
+- Productos creados en Creem (merchant of record, tienda Jeiperd, modo live, categoría fiscal «Digital goods or service»). Solo productos de precio fijo; lo que es «desde» o a medida sigue por presupuesto.
+- La página muestra una sección «Contratar / Buy» generada por `scripts/creem.py` a partir de `negocio/creem-links.json`.
+
+| Producto | Precio | Enlace de pago |
+|---|---|---|
+| MSP pilot · 10 hours | US$400 | https://www.creem.io/payment/prod_2UxbsQ2geXYrNCOvogKz9L |
+| MSP block · 20 hours | US$750 | https://www.creem.io/payment/prod_2ni9DZojkuZZHsWdIxXcbN |
+| MSP retainer · up to 45 hours | US$1,500/mes | https://www.creem.io/payment/prod_7Vc3Y66cL06Q6GSjzmZIXx |
+| White-label DMARC to p=reject · per domain | US$250 | https://www.creem.io/payment/prod_1pgQxoj3Wa3nmJ18cekBmM |
+| White-label Microsoft 365 review · per tenant | US$200 | https://www.creem.io/payment/prod_7IPtsFN9wIujXvjDerLFoP |
+| White-label insurance evidence pack · per tenant | US$350 | https://www.creem.io/payment/prod_66oJDSPtcJbZ3RKEbYpdkm |
+| White-label surface report · per client | US$40/mes | https://www.creem.io/payment/prod_5bhMcCYW1t4lBnjvP38xzt |
+

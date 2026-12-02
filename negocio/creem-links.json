@@ -1,0 +1,44 @@
+[
+  {
+    "nombre": "MSP pilot · 10 hours",
+    "precio": 400,
+    "tipo": "unico",
+    "url": "https://www.creem.io/payment/prod_2UxbsQ2geXYrNCOvogKz9L"
+  },
+  {
+    "nombre": "MSP block · 20 hours",
+    "precio": 750,
+    "tipo": "unico",
+    "url": "https://www.creem.io/payment/prod_2ni9DZojkuZZHsWdIxXcbN"
+  },
+  {
+    "nombre": "MSP retainer · up to 45 hours",
+    "precio": 1500,
+    "tipo": "mensual",
+    "url": "https://www.creem.io/payment/prod_7Vc3Y66cL06Q6GSjzmZIXx"
+  },
+  {
+    "nombre": "White-label DMARC to p=reject · per domain",
+    "precio": 250,
+    "tipo": "unico",
+    "url": "https://www.creem.io/payment/prod_1pgQxoj3Wa3nmJ18cekBmM"
+  },
+  {
+    "nombre": "White-label Microsoft 365 review · per tenant",
+    "precio": 200,
+    "tipo": "unico",
+    "url": "https://www.creem.io/payment/prod_7IPtsFN9wIujXvjDerLFoP"
+  },
+  {
+    "nombre": "White-label insurance evidence pack · per tenant",
+    "precio": 350,
+    "tipo": "unico",
+    "url": "https://www.creem.io/payment/prod_66oJDSPtcJbZ3RKEbYpdkm"
+  },
+  {
+    "nombre": "White-label surface report · per client",
+    "precio": 40,
+    "tipo": "mensual",
+    "url": "https://www.creem.io/payment/prod_5bhMcCYW1t4lBnjvP38xzt"
+  }
+]
