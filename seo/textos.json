@@ -1,0 +1,26 @@
+{
+  "/msp-partners/": {
+    "title": "White-label MSP technician: DMARC, M365, from US$40/h",
+    "description": "Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, attack-surface reports and N1/N2 tickets under your brand."
+  },
+  "/alta/": {
+    "title": "MSP partner intake: white-label technician form",
+    "description": "Tell me about your MSP, your PSA/RMM and the first project you'd hand over. The form only opens an email for you to review; nothing goes to a server."
+  },
+  "/es/socios-msp/": {
+    "title": "Técnico de marca blanca para MSP: DMARC y M365, US$40/h",
+    "description": "Técnico remoto de marca blanca para MSP pequeños: DMARC a p=reject, revisiones de Microsoft 365, informes de superficie de ataque y tickets con su marca."
+  },
+  "/es/alta/": {
+    "title": "Alta de socio MSP: formulario de técnico marca blanca",
+    "description": "Cuénteme sobre su MSP, su PSA/RMM y el primer proyecto que me pasaría. El formulario solo abre un correo para que lo revise; nada va a ningún servidor."
+  },
+  "/": {
+    "title": "White-label MSP technician: DMARC, M365, from US$40/h",
+    "description": "Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, attack-surface reports and N1/N2 tickets under your brand."
+  },
+  "/es/": {
+    "title": "Técnico de marca blanca para MSP: DMARC y M365, US$40/h",
+    "description": "Técnico remoto de marca blanca para MSP pequeños: DMARC a p=reject, revisiones de Microsoft 365, informes de superficie de ataque y tickets con su marca."
+  }
+}
