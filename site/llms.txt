@@ -1,0 +1,13 @@
+# White-label MSP technician: DMARC, M365, from US$40/h
+
+> Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, attack-surface reports and N1/N2 tickets under your brand.
+
+## Pages
+- [White-label MSP technician: DMARC, M365, from US$40/h](https://n03-tecnico-marca-blanca-msp.vercel.app/msp-partners/): Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, attack-surface reports and N1/N2 tickets under your brand.
+- [Técnico de marca blanca para MSP: DMARC y M365, US$40/h](https://n03-tecnico-marca-blanca-msp.vercel.app/es/socios-msp/): Técnico remoto de marca blanca para MSP pequeños: DMARC a p=reject, revisiones de Microsoft 365, informes de superficie de ataque y tickets con su marca.
+
+## About
+- Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/
+- Contact: jeremy@jeiperdservices.com
+
+<!-- generado por scripts/seo.py -->
