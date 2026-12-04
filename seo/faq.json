@@ -1,18 +1,406 @@
 {
   "/": [
-    {"q": "How much does a white-label remote technician cost per hour for a small MSP?", "a": "US$40 per hour for tickets and small jobs. A 20-hour block valid for 90 days is US$750, and a retainer of up to 45 hours a month starts at US$1,500 per month. These are wholesale prices, so you resell at your own price."},
-    {"q": "How much does it cost an MSP to take a client domain to DMARC p=reject under its own brand?", "a": "US$250 per domain with up to 8 senders, delivered with your logo. It covers the sender inventory, SPF and DKIM fixes and a staged move from p=none to p=reject."},
-    {"q": "What does a white-label Microsoft 365 tenant review check, and how much is it?", "a": "US$200 per tenant for up to 50 users, done read-only. It looks at MFA gaps, admins, external forwarding, legacy auth and sharing, with a report and fix plan in your format."},
-    {"q": "How fast do you respond to tickets in our PSA, and what are your hours?", "a": "Normal tickets get a first response within 4 working hours and urgent tickets within 1 hour during my hours. I work Monday to Friday, 08:00 to 18:00 Santo Domingo time, with no 24/7 coverage."},
-    {"q": "Have you used ConnectWise, Datto, NinjaOne, Kaseya or HaloPSA in production?", "a": "Not in production yet. I learn your PSA/RMM during the first block, on my own time; day to day I work with Microsoft 365, Exchange Online, Linux and Windows servers, Docker, AWS and DNS and mail security."},
-    {"q": "What does our MSP need to set up before you start, and how do you handle credentials?", "a": "A mutual NDA and a subcontractor agreement come first, then a named account with MFA in your tools. Credentials go only through your password manager, never by chat or email."}
+    {
+      "q": "How much does a white-label remote technician cost per hour for a small MSP?",
+      "a": "US$40 per hour for tickets and small jobs. A 20-hour block valid for 90 days is US$750, and a retainer of up to 45 hours a month starts at US$1,500 per month. These are wholesale prices, so you resell at your own price."
+    },
+    {
+      "q": "How much does it cost an MSP to take a client domain to DMARC p=reject under its own brand?",
+      "a": "US$250 per domain with up to 8 senders, delivered with your logo. It covers the sender inventory, SPF and DKIM fixes and a staged move from p=none to p=reject."
+    },
+    {
+      "q": "What does a white-label Microsoft 365 tenant review check, and how much is it?",
+      "a": "US$200 per tenant for up to 50 users, done read-only. It looks at MFA gaps, admins, external forwarding, legacy auth and sharing, with a report and fix plan in your format."
+    },
+    {
+      "q": "How fast do you respond to tickets in our PSA, and what are your hours?",
+      "a": "Normal tickets get a first response within 4 working hours and urgent tickets within 1 hour during my hours. I work Monday to Friday, 08:00 to 18:00 Santo Domingo time, with no 24/7 coverage."
+    },
+    {
+      "q": "Have you used ConnectWise, Datto, NinjaOne, Kaseya or HaloPSA in production?",
+      "a": "Not in production yet. I learn your PSA/RMM during the first block, on my own time; day to day I work with Microsoft 365, Exchange Online, Linux and Windows servers, Docker, AWS and DNS and mail security."
+    },
+    {
+      "q": "What does our MSP need to set up before you start, and how do you handle credentials?",
+      "a": "A mutual NDA and a subcontractor agreement come first, then a named account with MFA in your tools. Credentials go only through your password manager, never by chat or email."
+    },
+    {
+      "q": "What does the 10-hour pilot for a new MSP partner cost and what is it for?",
+      "a": "The pilot is a 10-hour block for US$400, meant for your first real project. The mutual NDA is signed before I get any access."
+    },
+    {
+      "q": "How long do I have to use a 20-hour block of white-label technician hours?",
+      "a": "The 20-hour block costs US$750 and is valid for 90 days. It suits MSPs with project work that comes and goes rather than a steady monthly load."
+    },
+    {
+      "q": "At how many hours a month does a retainer make more sense than hourly billing?",
+      "a": "Roughly from 38 hours a month: at US$40 per hour that already passes US$1,500, which is where the retainer of up to 45 hours a month starts. The estimator on the page suggests the format for your numbers."
+    },
+    {
+      "q": "How does the package estimator on the page decide between hourly, a block or a retainer?",
+      "a": "You enter domains for DMARC, Microsoft 365 tenants, monthly reports, insurance packs and ticket hours. It shows one-time project cost, the monthly amount and a suggested format at wholesale prices."
+    },
+    {
+      "q": "What does the monthly white-label attack-surface report include and what does it cost per client?",
+      "a": "US$40 per client per month. It is passive only: public certificates, DNS, mail and browser protections and CISA KEV, with a month-to-month diff under your brand."
+    },
+    {
+      "q": "Does the monthly external report run port scans against my client's network?",
+      "a": "No. The report is passive and uses public information only. Active scans, port scans or other tests happen only with written authorization from the end client."
+    },
+    {
+      "q": "What is the CISA KEV catalog and why does it appear in an external security report?",
+      "a": "KEV is the list of Known Exploited Vulnerabilities kept by the US agency CISA: flaws with evidence of real-world exploitation. Matching exposed software against it helps decide what to patch first."
+    },
+    {
+      "q": "What is in a white-label cyber-insurance evidence pack and what does it cost?",
+      "a": "US$350 per tenant. It answers the insurer's questionnaire with evidence behind each answer, and adds a restore test and an incident plan, all under your MSP's brand."
+    },
+    {
+      "q": "How long does a DMARC migration to p=reject usually take for one domain?",
+      "a": "Usually 4 to 8 weeks, because the policy moves in stages and each stage needs reports before the next. The exact dates go in each work order."
+    },
+    {
+      "q": "What are the steps to move a client domain from DMARC p=none to p=reject without breaking mail?",
+      "a": "p=none with aggregate reports for 2 to 3 weeks to inventory senders, then SPF and DKIM fixes, then quarantine at 25%, full quarantine and reject. Each step moves on only when at least 98% of legitimate mail passes."
+    },
+    {
+      "q": "What is the difference between DMARC p=quarantine and p=reject?",
+      "a": "With quarantine, receiving servers treat failing mail as suspicious, usually sending it to spam. With reject, they refuse it outright. Reject is the final stage once every legitimate sender is aligned."
+    },
+    {
+      "q": "Can moving my client to p=reject make their invoices or newsletters stop arriving?",
+      "a": "That is the risk the staged approach is built to avoid: every sender is inventoried and fixed before the policy tightens. No one can promise zero issues, so each step waits for clean reports."
+    },
+    {
+      "q": "Why does SPF break after 10 DNS lookups and do you fix that in the DMARC project?",
+      "a": "The SPF standard caps evaluation at 10 DNS lookups; past that the record returns an error and can fail. Yes, the project keeps SPF within 10 lookups while adding the client's real senders."
+    },
+    {
+      "q": "Who makes the DNS changes during a white-label DMARC migration, you or our MSP?",
+      "a": "Whoever holds DNS access under our agreement. Either way, I tell your MSP about each DNS change before it is made."
+    },
+    {
+      "q": "Where do the DMARC aggregate reports go during the migration?",
+      "a": "To your MSP's report mailbox through the rua tag. They can go to my mailbox only if your MSP authorizes it."
+    },
+    {
+      "q": "What happens if a client domain has more than 8 sending services?",
+      "a": "The US$250 price covers up to 8 senders. For a bigger domain, scope and price are set in the written proposal before work starts."
+    },
+    {
+      "q": "What Microsoft 365 roles do you need for a read-only tenant review?",
+      "a": "A named account with Global Reader and Security Reader roles, protected with MFA. Global Admin is not needed and not requested."
+    },
+    {
+      "q": "Do you change settings in my client's tenant during the Microsoft 365 review?",
+      "a": "No. The review is read-only and ends in a numbered priority list. Any changes are approved by your MSP in a separate work order."
+    },
+    {
+      "q": "Besides MFA, what else does the Microsoft 365 review look at in a tenant?",
+      "a": "Conditional access, number of global admins and whether they use separate accounts, external forwarding and transport rules, the unified audit log, anyone links, anti-phishing, Safe Links, Safe Attachments and tested backups."
+    },
+    {
+      "q": "Why is legacy authentication in Microsoft 365 considered a security risk?",
+      "a": "Legacy protocols such as basic-auth POP, IMAP or SMTP do not support modern MFA prompts, so a stolen password can still get in. That is why the review flags whether it is still allowed."
+    },
+    {
+      "q": "What kind of N1/N2 tickets can I hand off to a white-label technician?",
+      "a": "Tickets during my hours, worked inside your PSA with your templates and your escalation rules. Daily I handle Microsoft 365, Exchange Online, Linux and Windows servers, Docker, AWS, networking and DNS and mail security."
+    },
+    {
+      "q": "What counts as an urgent ticket for the 1-hour response?",
+      "a": "A service that is down or an active security incident, raised during my working hours. Everything else follows the 4-working-hour first response."
+    },
+    {
+      "q": "Can I get after-hours or weekend coverage for a planned maintenance window?",
+      "a": "Only with a written on-call agreement for specific dates, billed at 1.5 times the hourly rate. There is no standing 24/7 coverage."
+    },
+    {
+      "q": "What happens if you miss the first-response times in a month?",
+      "a": "If first-response times are missed more than twice in a month, your MSP gets 2 free hours on the next invoice."
+    },
+    {
+      "q": "Do you commit to resolution times, or only to response times?",
+      "a": "Only to first-response times. Resolution times are not committed, because they depend on the problem and on access, but open tickets get a status update in your PSA at least once per working day."
+    },
+    {
+      "q": "Which New York and Madrid hours does a technician in Santo Domingo cover?",
+      "a": "In winter, 07:00 to 17:00 in New York and 13:00 to 23:00 in Madrid. The Dominican Republic does not change clocks, so in summer it becomes 08:00 to 18:00 in New York and 14:00 to 24:00 in Madrid."
+    },
+    {
+      "q": "Does a white-label technician in the Caribbean work for MSPs in Spain?",
+      "a": "Yes. The service is aimed at small MSPs in the US and Spain, deliverables can be in Spanish, and my hours overlap Madrid afternoons and evenings."
+    },
+    {
+      "q": "How are vacations handled when you are our only outsourced technician?",
+      "a": "Absences are announced 2 weeks ahead with a backup plan agreed with you. Open work is handed back or paused, as we agree."
+    },
+    {
+      "q": "Will my clients ever see your name or company on the reports?",
+      "a": "No. Deliverables carry your logo, colors and contact details, and my name does not appear. I don't present myself to your clients as another company unless you ask in writing."
+    },
+    {
+      "q": "Can a white-label subcontractor take my MSP's clients?",
+      "a": "Not under this agreement: I don't contact your clients without permission and don't sign or accept work directly with them during the agreement and for 12 months after it ends."
+    },
+    {
+      "q": "What brand assets do you need to produce reports with my MSP's logo?",
+      "a": "Your logo, preferably in SVG, your brand color and the contact details you want shown. I then send a sample with your brand for you to approve."
+    },
+    {
+      "q": "Can I see sample white-label deliverables before hiring?",
+      "a": "Yes. The page has PDF samples of a monthly report, a DMARC close-out, a Microsoft 365 review and a timesheet, made for a fictitious MSP, Caribe IT Partners (demo), with invented clients."
+    },
+    {
+      "q": "How do you log and bill hours to our MSP?",
+      "a": "Every hour is logged against a ticket in 15-minute increments, and the timesheet goes with each invoice. If you need it for your client, I can produce it under your brand."
+    },
+    {
+      "q": "How do we pay you, and who issues the invoice?",
+      "a": "Through Creem's secure checkout. Creem is the merchant of record, so it handles tax and invoices; anything quoted separately is paid with a link sent with the quote."
+    },
+    {
+      "q": "How do you handle our clients' data and how long do you keep it?",
+      "a": "Client data stays in your or your client's systems when possible. Working copies are kept encrypted and deleted within 30 days after the task closes."
+    },
+    {
+      "q": "Will you sign a data processing agreement for our clients' personal data?",
+      "a": "Yes, where it is required. Personal data is processed only on your MSP's instructions, and the subcontractor agreement provides for a data processing agreement."
+    },
+    {
+      "q": "What if someone on our team sends you a password by chat or email?",
+      "a": "I don't use it. I ask for it to be rotated and note it in the ticket, because credentials only travel through your password manager."
+    },
+    {
+      "q": "What do you do if you find an active security incident while working on a client?",
+      "a": "I stop, warn your MSP through its urgent channel within 1 hour during my hours, and preserve the evidence. Then I follow your incident plan and talk to the client only if you say so."
+    },
+    {
+      "q": "What happens if a deliverable doesn't match the agreed scope?",
+      "a": "I fix it at no extra cost if you tell me within 15 days of delivery, as set in the subcontractor agreement."
+    },
+    {
+      "q": "How do we end the subcontractor agreement or cancel the retainer?",
+      "a": "Either side can end the agreement with 30 days' written notice, and monthly plans cancel with 30 days' notice. Work in progress is delivered or handed over, and access and data are returned or deleted."
+    },
+    {
+      "q": "Can we get a refund if we cancel a block before work starts?",
+      "a": "Yes, if you cancel before work starts you get back what you paid minus payment processor fees. Once work has started, the work done up to that day is charged."
+    },
+    {
+      "q": "Do your reports prove that our client complies with a security standard?",
+      "a": "No. Security work reduces risk but cannot remove it, and no deliverable is a seal of compliance or a promise of security. Your MSP keeps its own E&O and cyber insurance toward its clients."
+    },
+    {
+      "q": "Are the NDA and subcontractor agreement templates ready to sign as they are?",
+      "a": "No. They are bilingual drafts to review with your lawyer, not legal advice, and they are signed only once the final text is agreed."
+    },
+    {
+      "q": "How do we start working together as an MSP partner?",
+      "a": "Book a 15-minute call or fill in the partner intake form, which only prepares an email for you to send. We cover your clients, PSA/RMM, first project and the hours you need, then sign the NDA and agreement."
+    }
   ],
   "/es/": [
-    {"q": "¿Cuánto cuesta por hora un técnico remoto de marca blanca para un MSP pequeño?", "a": "US$40 la hora para tickets y trabajos pequeños. Un bloque de 20 horas válido 90 días cuesta US$750, y un retainer de hasta 45 horas al mes empieza en US$1.500 al mes. Son precios mayoristas: usted revende al precio que quiera."},
-    {"q": "¿Cuánto le cuesta a un MSP llevar el dominio de un cliente a DMARC p=reject con su propia marca?", "a": "US$250 por dominio con hasta 8 remitentes, entregado con su logo. Incluye el inventario de remitentes, los arreglos de SPF y DKIM y el paso por etapas de p=none a p=reject."},
-    {"q": "¿Qué revisa la revisión de marca blanca de un tenant de Microsoft 365 y cuánto cuesta?", "a": "US$200 por tenant hasta 50 usuarios, en solo lectura. Revisa MFA pendiente, administradores, reenvío externo, autenticación heredada y uso compartido, con informe y plan de arreglos en su formato."},
-    {"q": "¿En cuánto tiempo responde los tickets en nuestro PSA y cuál es su horario?", "a": "Los tickets normales tienen primera respuesta en 4 horas laborables y los urgentes en 1 hora dentro de mi horario. Trabajo de lunes a viernes, de 08:00 a 18:00 hora de Santo Domingo, sin cobertura 24/7."},
-    {"q": "¿Ha usado ConnectWise, Datto, NinjaOne, Kaseya o HaloPSA en producción?", "a": "Todavía no en producción. Aprendo su PSA/RMM durante el primer bloque, en mi tiempo; a diario trabajo con Microsoft 365, Exchange Online, servidores Linux y Windows, Docker, AWS y seguridad de DNS y correo."},
-    {"q": "¿Qué tiene que preparar nuestro MSP antes de empezar y cómo maneja las credenciales?", "a": "Primero un NDA mutuo y un acuerdo de subcontratación, y después una cuenta nominal con MFA en sus herramientas. Las credenciales van solo por su gestor de contraseñas, nunca por chat ni correo."}
+    {
+      "q": "¿Cuánto cuesta por hora un técnico remoto de marca blanca para un MSP pequeño?",
+      "a": "US$40 la hora para tickets y trabajos pequeños. Un bloque de 20 horas válido 90 días cuesta US$750, y un retainer de hasta 45 horas al mes empieza en US$1.500 al mes. Son precios mayoristas: usted revende al precio que quiera."
+    },
+    {
+      "q": "¿Cuánto le cuesta a un MSP llevar el dominio de un cliente a DMARC p=reject con su propia marca?",
+      "a": "US$250 por dominio con hasta 8 remitentes, entregado con su logo. Incluye el inventario de remitentes, los arreglos de SPF y DKIM y el paso por etapas de p=none a p=reject."
+    },
+    {
+      "q": "¿Qué revisa la revisión de marca blanca de un tenant de Microsoft 365 y cuánto cuesta?",
+      "a": "US$200 por tenant hasta 50 usuarios, en solo lectura. Revisa MFA pendiente, administradores, reenvío externo, autenticación heredada y uso compartido, con informe y plan de arreglos en su formato."
+    },
+    {
+      "q": "¿En cuánto tiempo responde los tickets en nuestro PSA y cuál es su horario?",
+      "a": "Los tickets normales tienen primera respuesta en 4 horas laborables y los urgentes en 1 hora dentro de mi horario. Trabajo de lunes a viernes, de 08:00 a 18:00 hora de Santo Domingo, sin cobertura 24/7."
+    },
+    {
+      "q": "¿Ha usado ConnectWise, Datto, NinjaOne, Kaseya o HaloPSA en producción?",
+      "a": "Todavía no en producción. Aprendo su PSA/RMM durante el primer bloque, en mi tiempo; a diario trabajo con Microsoft 365, Exchange Online, servidores Linux y Windows, Docker, AWS y seguridad de DNS y correo."
+    },
+    {
+      "q": "¿Qué tiene que preparar nuestro MSP antes de empezar y cómo maneja las credenciales?",
+      "a": "Primero un NDA mutuo y un acuerdo de subcontratación, y después una cuenta nominal con MFA en sus herramientas. Las credenciales van solo por su gestor de contraseñas, nunca por chat ni correo."
+    },
+    {
+      "q": "¿Cuánto cuesta el piloto de 10 horas para un MSP nuevo y para qué sirve?",
+      "a": "El piloto es un bloque de 10 horas por US$400, pensado para su primer proyecto real. El NDA mutuo se firma antes de darme cualquier acceso."
+    },
+    {
+      "q": "¿Cuánto tiempo tengo para usar un bloque de 20 horas de técnico de marca blanca?",
+      "a": "El bloque de 20 horas cuesta US$750 y vale 90 días. Le conviene a un MSP con proyectos que van y vienen, no con una carga fija cada mes."
+    },
+    {
+      "q": "¿A partir de cuántas horas al mes conviene más el retainer que pagar por hora?",
+      "a": "Más o menos desde 38 horas al mes: a US$40 la hora eso ya pasa de US$1.500, que es donde empieza el retainer de hasta 45 horas al mes. La calculadora de la página sugiere el formato para sus números."
+    },
+    {
+      "q": "¿Cómo decide la calculadora de la página entre pagar por hora, un bloque o un retainer?",
+      "a": "Usted pone dominios para DMARC, tenants de Microsoft 365, informes mensuales, paquetes de seguro y horas de tickets. Muestra el costo de los proyectos únicos, el monto mensual y un formato sugerido a precio mayorista."
+    },
+    {
+      "q": "¿Qué incluye el informe mensual de superficie de ataque de marca blanca y cuánto cuesta por cliente?",
+      "a": "US$40 por cliente al mes. Es solo pasivo: datos públicos de TLS, DNS, protecciones de correo y navegador y CISA KEV, con la comparación contra el mes anterior y con su marca."
+    },
+    {
+      "q": "¿El informe externo mensual hace escaneo de puertos a la red de mi cliente?",
+      "a": "No. El informe es pasivo y usa solo información pública. Escaneos activos, de puertos u otras pruebas solo se hacen con autorización escrita del cliente final."
+    },
+    {
+      "q": "¿Qué es el catálogo CISA KEV y por qué aparece en un informe de seguridad externa?",
+      "a": "KEV es la lista de vulnerabilidades explotadas conocidas que mantiene la agencia CISA de EE. UU.: fallos con evidencia de explotación real. Cruzar el software expuesto con esa lista ayuda a decidir qué parchear primero."
+    },
+    {
+      "q": "¿Qué trae el paquete de evidencias para el seguro cibernético de marca blanca y cuánto cuesta?",
+      "a": "US$350 por tenant. Responde el cuestionario de la aseguradora con evidencia detrás de cada respuesta y añade una prueba de restauración y un plan de incidentes, todo con la marca de su MSP."
+    },
+    {
+      "q": "¿Cuánto suele tardar la migración de un dominio a DMARC p=reject?",
+      "a": "Suele llevar de 4 a 8 semanas, porque la política avanza por etapas y cada una necesita informes antes de la siguiente. Las fechas exactas van en cada orden de trabajo."
+    },
+    {
+      "q": "¿Qué pasos sigue un dominio de cliente para ir de DMARC p=none a p=reject sin romper el correo?",
+      "a": "p=none con informes agregados de 2 a 3 semanas para inventariar remitentes, luego arreglos de SPF y DKIM, y después quarantine al 25 %, quarantine completo y reject. Solo se avanza cuando pasa al menos el 98 % del correo legítimo."
+    },
+    {
+      "q": "¿Qué diferencia hay entre DMARC p=quarantine y p=reject?",
+      "a": "Con quarantine, los servidores que reciben tratan el correo que falla como sospechoso, normalmente lo mandan a spam. Con reject, lo rechazan. Reject es la etapa final, cuando todos los remitentes legítimos ya están alineados."
+    },
+    {
+      "q": "¿Pasar a mi cliente a p=reject puede hacer que dejen de llegar sus facturas o boletines?",
+      "a": "Es justo el riesgo que evitan las etapas: cada remitente se inventaría y se arregla antes de endurecer la política. Nadie puede prometer cero problemas, por eso cada paso espera a tener informes limpios."
+    },
+    {
+      "q": "¿Por qué SPF falla con más de 10 consultas DNS y eso se arregla en el proyecto DMARC?",
+      "a": "El estándar SPF limita la evaluación a 10 consultas DNS; si se pasan, el registro da error y puede fallar. Sí, el proyecto deja SPF dentro de 10 consultas mientras añade los remitentes reales del cliente."
+    },
+    {
+      "q": "¿Quién hace los cambios de DNS en una migración DMARC de marca blanca, usted o nuestro MSP?",
+      "a": "Quien tenga el acceso al DNS según nuestro acuerdo. En cualquier caso, aviso a su MSP de cada cambio de DNS antes de hacerlo."
+    },
+    {
+      "q": "¿A dónde van los informes agregados de DMARC durante la migración?",
+      "a": "Al buzón de informes de su MSP, mediante la etiqueta rua. Pueden ir a mi buzón solo si su MSP lo autoriza."
+    },
+    {
+      "q": "¿Qué pasa si el dominio de un cliente tiene más de 8 servicios que envían correo?",
+      "a": "El precio de US$250 cubre hasta 8 remitentes. Para un dominio más grande, el alcance y el precio se fijan en la propuesta escrita antes de empezar."
+    },
+    {
+      "q": "¿Qué roles de Microsoft 365 necesita para una revisión del tenant en solo lectura?",
+      "a": "Una cuenta nominal con los roles de lector global (Global Reader) y lector de seguridad, protegida con MFA. No hace falta ni se pide administrador global."
+    },
+    {
+      "q": "¿Cambia configuraciones en el tenant de mi cliente durante la revisión de Microsoft 365?",
+      "a": "No. La revisión es de solo lectura y termina en una lista de prioridades numeradas. Cualquier cambio lo aprueba su MSP en otra orden de trabajo."
+    },
+    {
+      "q": "¿Además de MFA, qué más mira la revisión de Microsoft 365 en un tenant?",
+      "a": "Acceso condicional, cuántos administradores globales hay y si usan cuentas separadas, reenvío externo y reglas de transporte, el registro de auditoría unificado, enlaces para cualquiera, antiphishing, Safe Links, Safe Attachments y copias probadas."
+    },
+    {
+      "q": "¿Por qué la autenticación heredada de Microsoft 365 se considera un riesgo de seguridad?",
+      "a": "Los protocolos heredados, como POP, IMAP o SMTP con autenticación básica, no admiten los avisos de MFA modernos, así que una contraseña robada todavía puede entrar. Por eso la revisión marca si sigue permitida."
+    },
+    {
+      "q": "¿Qué tipo de tickets N1/N2 le puedo pasar a un técnico de marca blanca?",
+      "a": "Tickets dentro de mi horario, trabajados en su PSA con sus plantillas y sus reglas de escalado. A diario manejo Microsoft 365, Exchange Online, servidores Linux y Windows, Docker, AWS, redes y seguridad de DNS y correo."
+    },
+    {
+      "q": "¿Qué cuenta como ticket urgente para la respuesta en 1 hora?",
+      "a": "Un servicio caído o un incidente de seguridad activo, dentro de mi horario. Todo lo demás sigue la primera respuesta en 4 horas laborables."
+    },
+    {
+      "q": "¿Puedo tener cobertura fuera de horario o en fin de semana para una ventana de mantenimiento?",
+      "a": "Solo con un acuerdo escrito de guardia para fechas concretas, cobrado a 1,5 veces la tarifa por hora. No hay cobertura 24/7 permanente."
+    },
+    {
+      "q": "¿Qué pasa si no cumple los tiempos de primera respuesta en un mes?",
+      "a": "Si la primera respuesta se incumple más de dos veces en un mes, su MSP recibe 2 horas gratis en la siguiente factura."
+    },
+    {
+      "q": "¿Se compromete con tiempos de resolución o solo con tiempos de respuesta?",
+      "a": "Solo con tiempos de primera respuesta. Los de resolución no se comprometen, porque dependen del problema y de los accesos, pero los tickets abiertos reciben un avance en su PSA al menos una vez por día laborable."
+    },
+    {
+      "q": "¿Qué horario de Nueva York y de Madrid cubre un técnico en Santo Domingo?",
+      "a": "En invierno, de 07:00 a 17:00 en Nueva York y de 13:00 a 23:00 en Madrid. República Dominicana no cambia la hora, así que en verano queda de 08:00 a 18:00 en Nueva York y de 14:00 a 24:00 en Madrid."
+    },
+    {
+      "q": "¿Un técnico de marca blanca en el Caribe trabaja para MSPs de España?",
+      "a": "Sí. El servicio está pensado para MSPs pequeños de EE. UU. y España, los entregables pueden ir en español y mi horario coincide con las tardes y noches de Madrid."
+    },
+    {
+      "q": "¿Cómo se manejan las vacaciones si usted es nuestro único técnico externo?",
+      "a": "Las ausencias se avisan con 2 semanas y con un plan de respaldo acordado con usted. El trabajo abierto se devuelve o se pausa, según acordemos."
+    },
+    {
+      "q": "¿Mis clientes verán alguna vez su nombre o su empresa en los informes?",
+      "a": "No. Los entregables llevan su logo, sus colores y su contacto, y mi nombre no aparece. No me presento ante sus clientes como otra empresa salvo que usted lo pida por escrito."
+    },
+    {
+      "q": "¿Un subcontratista de marca blanca puede quedarse con los clientes de mi MSP?",
+      "a": "No con este acuerdo: no contacto a sus clientes sin permiso y no firmo ni acepto trabajo directo con ellos durante el acuerdo ni 12 meses después de que termine."
+    },
+    {
+      "q": "¿Qué material de marca necesita para hacer informes con el logo de mi MSP?",
+      "a": "Su logo, mejor en SVG, su color de marca y los datos de contacto que quiera mostrar. Después le envío una muestra con su marca para que la apruebe."
+    },
+    {
+      "q": "¿Puedo ver muestras de entregables de marca blanca antes de contratar?",
+      "a": "Sí. La página tiene muestras en PDF de un informe mensual, un cierre de DMARC, una revisión de Microsoft 365 y una hoja de horas, hechas para un MSP ficticio, Caribe IT Partners (demo), con clientes inventados."
+    },
+    {
+      "q": "¿Cómo registra y factura las horas a nuestro MSP?",
+      "a": "Cada hora se registra contra un ticket en tramos de 15 minutos, y la hoja de horas va con cada factura. Si la necesita para su cliente, la preparo con su marca."
+    },
+    {
+      "q": "¿Cómo le pagamos y quién emite la factura?",
+      "a": "Con el pago seguro de Creem. Creem es el comercio registrado, así que se ocupa de impuestos y facturas; lo que va con presupuesto aparte se paga con un enlace que llega con el presupuesto."
+    },
+    {
+      "q": "¿Cómo trata los datos de nuestros clientes y cuánto tiempo los guarda?",
+      "a": "Los datos de los clientes se quedan en sus sistemas o en los del cliente siempre que se pueda. Las copias de trabajo se guardan cifradas y se borran en los 30 días siguientes al cierre de la tarea."
+    },
+    {
+      "q": "¿Firma un contrato de encargado del tratamiento para los datos personales de nuestros clientes?",
+      "a": "Sí, cuando haga falta. Los datos personales se tratan solo según las instrucciones de su MSP, y el acuerdo de subcontratación prevé ese contrato."
+    },
+    {
+      "q": "¿Qué pasa si alguien de nuestro equipo le manda una contraseña por chat o correo?",
+      "a": "No la uso. Pido que se cambie y lo anoto en el ticket, porque las credenciales solo viajan por su gestor de contraseñas."
+    },
+    {
+      "q": "¿Qué hace si encuentra un incidente de seguridad activo mientras trabaja en un cliente?",
+      "a": "Me detengo, aviso a su MSP por su canal urgente en menos de 1 hora dentro de mi horario y conservo las evidencias. Después sigo su plan de incidentes y hablo con el cliente solo si usted lo indica."
+    },
+    {
+      "q": "¿Qué pasa si un entregable no coincide con el alcance acordado?",
+      "a": "Lo corrijo sin costo si me avisa en los 15 días siguientes a la entrega, como dice el acuerdo de subcontratación."
+    },
+    {
+      "q": "¿Cómo terminamos el acuerdo de subcontratación o cancelamos el retainer?",
+      "a": "Cualquiera de las partes puede terminarlo con 30 días de aviso por escrito, y los planes mensuales se cancelan con 30 días de aviso. El trabajo en curso se entrega o se traspasa, y los accesos y datos se devuelven o se borran."
+    },
+    {
+      "q": "¿Nos devuelven el dinero si cancelamos un bloque antes de empezar?",
+      "a": "Sí, si cancela antes de empezar se le devuelve lo pagado menos las comisiones del procesador de pago. Una vez empezado, se cobra el trabajo hecho hasta ese día."
+    },
+    {
+      "q": "¿Sus informes demuestran que nuestro cliente cumple con una norma de seguridad?",
+      "a": "No. El trabajo de seguridad reduce el riesgo pero no lo elimina, y ningún entregable es un sello de cumplimiento ni una promesa de seguridad. Su MSP mantiene su propio seguro E&O y cibernético frente a sus clientes."
+    },
+    {
+      "q": "¿Las plantillas de NDA y de acuerdo de subcontratación se pueden firmar tal cual?",
+      "a": "No. Son borradores bilingües para revisar con su abogado, no asesoría legal, y se firman solo cuando el texto final está acordado."
+    },
+    {
+      "q": "¿Cómo empezamos a trabajar juntos como MSP socio?",
+      "a": "Agende una llamada de 15 minutos o llene el formulario de alta, que solo prepara un correo para que usted lo envíe. Vemos sus clientes, su PSA/RMM, el primer proyecto y las horas que necesita, y después firmamos el NDA y el acuerdo."
+    }
   ]
 }
