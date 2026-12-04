@@ -4,7 +4,7 @@
 @font-face{font-family:"Instrument Sans";font-weight:700;font-display:swap;src:url(/fonts/InstrumentSans-700.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(/fonts/IBMPlexMono-400.woff2) format("woff2")}
 /* Capa 1 · primitivos */
-:root{--paper-50:#f5f4ef;--paper-0:#ffffff;--paper-100:#ebe9e1;--line-200:#d3d6d9;--ink-950:#14171c;--ink-600:#454c56;--teal-700:#0b6458;--teal-300:#73d6c6;
+:root{--paper-50:#f3f5f7;--paper-0:#ffffff;--paper-100:#e6eaee;--line-200:#d3d6d9;--ink-950:#14171c;--ink-600:#454c56;--teal-700:#0b6458;--teal-300:#73d6c6;
 --amber-400:#f4b740;--amber-200:#ffd98a;--red-700:#a3201a;--night-950:#0c1420;--night-900:#131d2b;--night-800:#1b2838;--night-600:#334457;--mist-100:#e8edf2;--mist-300:#b7c3cf;
 /* Capa 2 · semántica */
 --bg:var(--paper-50);--surface:var(--paper-0);--surface-2:var(--paper-100);--line:var(--line-200);--text:var(--ink-950);--muted:var(--ink-600);--accent:var(--teal-700);--danger:var(--red-700);
@@ -22,11 +22,11 @@ img{max-width:100%;height:auto}:focus-visible{outline:3px solid var(--focus);out
 /* Hallmark: la franja de guardia (24 h por zona, en ámbar las horas cubiertas) */
 .hallmark{background:var(--hero-bg);color:var(--hero-text)}.hallmark a{color:var(--hero-text)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:var(--wrap);margin:0 auto;padding:22px 16px 0}
-.tag,.registro{font:400 .85rem "IBM Plex Mono",monospace}.registro{color:var(--hero-accent);margin-bottom:14px;font-size:.95rem}
+.tag{font:400 .85rem "IBM Plex Mono",monospace}
 .hero{max-width:var(--wrap);margin:0 auto;padding:26px 16px 50px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
 @media (max-width:900px){.hero{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(2rem,4.6vw,3.2rem);max-width:20ch}.hero p{color:var(--hero-muted);max-width:62ch}
-.foco{box-shadow:inset 0 -.32em 0 rgba(244,183,64,.45)}
+.hero.solo{grid-template-columns:1fr}.precio-linea{font-weight:700;color:var(--hero-text)}.hero p.acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .franja{background:var(--night-900);border:1px solid var(--night-600);border-radius:var(--radius);padding:16px}
 .franja-h{font:700 1rem Sora,sans-serif;color:var(--hero-text);margin:0 0 10px}.franja-nota{font-size:.82rem;margin:10px 0 0}
 .fila{display:grid;grid-template-columns:7.2em 1fr 3.4em;gap:8px;align-items:center;margin:6px 0;font:400 .8rem "IBM Plex Mono",monospace}
@@ -36,7 +36,7 @@ img{max-width:100%;height:auto}:focus-visible{outline:3px solid var(--focus);out
 .cta{display:inline-block;background:var(--btn-bg);color:var(--btn-text);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:8px;border:0;font-size:1rem;cursor:pointer;font-family:inherit}
 .hallmark .cta{color:var(--btn-text)}.hero p:has(.cta){display:flex;flex-wrap:wrap;gap:10px}.cta.sec,.hallmark .cta.sec{background:transparent;color:inherit;border:1px solid currentColor}.hallmark .cta.sec{color:var(--hero-text)}
 .servicios{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.servicios li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--radius);padding:16px}.servicios p{margin:0;color:var(--muted)}
+.servicios li{border-top:2px solid var(--line);padding:14px 0 0}.servicios p{margin:0;color:var(--muted)}
 .sla{border-collapse:collapse;width:100%;max-width:760px}.sla th,.sla td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.sla th{font-weight:700}
 .calc{display:grid;grid-template-columns:1fr 7em;gap:10px 14px;max-width:560px;align-items:center}.calc .cta{grid-column:1/-1;justify-self:start}
 input{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--muted);border-radius:8px;padding:8px 10px;width:100%}

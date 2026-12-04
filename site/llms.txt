@@ -1,10 +1,16 @@
-# White-label MSP technician: DMARC, M365, from US$40/h
+# White-label IT technician for MSPs
 
-> Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, attack-surface reports and N1/N2 tickets under your brand.
+> Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, surface reports and N1/N2 tickets. Book a 15-min call.
 
 ## Pages
-- [White-label MSP technician: DMARC, M365, from US$40/h](https://n03-tecnico-marca-blanca-msp.vercel.app/msp-partners/): Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, attack-surface reports and N1/N2 tickets under your brand.
-- [Técnico de marca blanca para MSP: DMARC y M365, US$40/h](https://n03-tecnico-marca-blanca-msp.vercel.app/es/socios-msp/): Técnico remoto de marca blanca para MSP pequeños: DMARC a p=reject, revisiones de Microsoft 365, informes de superficie de ataque y tickets con su marca.
+- [White-label IT technician for MSPs | Jeiperd](https://n03-tecnico-marca-blanca-msp.vercel.app/msp-partners/): Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, surface reports and N1/N2 tickets. Book a 15-min call.
+- [DMARC de marca blanca para MSP | Jeiperd](https://n03-tecnico-marca-blanca-msp.vercel.app/es/dmarc-marca-blanca/): Migración DMARC por etapas a p=reject con su marca: inventario de remitentes, SPF y DKIM, informe de cierre. US$250 por dominio. Agende 15 minutos.
+- [Informe de superficie de ataque marca blanca para MSP](https://n03-tecnico-marca-blanca-msp.vercel.app/es/informe-superficie-ataque-marca-blanca/): Informe mensual y pasivo de superficie de ataque para cada cliente, con su logo y comparación mes a mes. US$40 por cliente al mes. Agende 15 minutos.
+- [Revisión de Microsoft 365 de marca blanca para MSP](https://n03-tecnico-marca-blanca-msp.vercel.app/es/revision-microsoft-365-marca-blanca/): Revisión de seguridad de Microsoft 365 en solo lectura y con su marca: MFA, administradores, reenvíos y uso compartido. US$200 por tenant. Agende 15 min.
+- [Técnico de TI de marca blanca para MSP | Jeiperd](https://n03-tecnico-marca-blanca-msp.vercel.app/es/socios-msp/): Técnico remoto de marca blanca para MSP pequeños: DMARC a p=reject, revisiones de Microsoft 365, informes de superficie y tickets. Agende 15 minutos.
+- [White-label attack surface report for MSPs | Jeiperd](https://n03-tecnico-marca-blanca-msp.vercel.app/white-label-attack-surface-report/): Passive monthly attack-surface report for each client, with your logo and a month-to-month diff. US$40 per client a month. Book a 15-min call.
+- [White-label DMARC to p=reject for MSPs | Jeiperd](https://n03-tecnico-marca-blanca-msp.vercel.app/white-label-dmarc/): Staged DMARC migration to p=reject under your brand: sender inventory, SPF and DKIM fixes, close-out report. US$250 per domain. Book a 15-min call.
+- [White-label Microsoft 365 review for MSPs | Jeiperd](https://n03-tecnico-marca-blanca-msp.vercel.app/white-label-microsoft-365-review/): Read-only Microsoft 365 security review under your brand: MFA, admins, forwarding, legacy auth, sharing. US$200 per tenant. Book a 15-min call.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/

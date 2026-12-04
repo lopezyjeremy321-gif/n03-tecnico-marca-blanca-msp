@@ -4,15 +4,33 @@
   "/es/socios-msp/ light": [],
   "/es/alta/ light": [],
   "/alta/ light": [],
+  "/white-label-dmarc/ light": [],
+  "/es/dmarc-marca-blanca/ light": [],
+  "/white-label-microsoft-365-review/ light": [],
+  "/es/revision-microsoft-365-marca-blanca/ light": [],
+  "/white-label-attack-surface-report/ light": [],
+  "/es/informe-superficie-ataque-marca-blanca/ light": [],
   "/msp-partners/ dark": [],
   "/es/socios-msp/ dark": [],
   "/es/alta/ dark": [],
-  "/alta/ dark": []
+  "/alta/ dark": [],
+  "/white-label-dmarc/ dark": [],
+  "/es/dmarc-marca-blanca/ dark": [],
+  "/white-label-microsoft-365-review/ dark": [],
+  "/es/revision-microsoft-365-marca-blanca/ dark": [],
+  "/white-label-attack-surface-report/ dark": [],
+  "/es/informe-superficie-ataque-marca-blanca/ dark": []
  },
  "movil_sin_scroll_horizontal /msp-partners/": true,
  "movil_sin_scroll_horizontal /es/socios-msp/": true,
  "movil_sin_scroll_horizontal /es/alta/": true,
  "movil_sin_scroll_horizontal /alta/": true,
+ "movil_sin_scroll_horizontal /white-label-dmarc/": true,
+ "movil_sin_scroll_horizontal /es/dmarc-marca-blanca/": true,
+ "movil_sin_scroll_horizontal /white-label-microsoft-365-review/": true,
+ "movil_sin_scroll_horizontal /es/revision-microsoft-365-marca-blanca/": true,
+ "movil_sin_scroll_horizontal /white-label-attack-surface-report/": true,
+ "movil_sin_scroll_horizontal /es/informe-superficie-ataque-marca-blanca/": true,
  "calculadora": {
   "en": {
    "inicial": {
@@ -39,7 +57,11 @@
    }
   }
  },
- "errores_js": [],
+ "errores_js": [
+  "Failed to load resource: the server responded with a status of 404 (File not found)",
+  "Failed to load resource: the server responded with a status of 404 (File not found)",
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
  "franja": [
   {
    "zona": "Santo Domingo",

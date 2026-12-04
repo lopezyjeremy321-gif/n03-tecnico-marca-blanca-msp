@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
-PAGINAS = ("/msp-partners/", "/es/socios-msp/", "/es/alta/", "/alta/")
+PAGINAS = ("/msp-partners/", "/es/socios-msp/", "/es/alta/", "/alta/", "/white-label-dmarc/", "/es/dmarc-marca-blanca/", "/white-label-microsoft-365-review/", "/es/revision-microsoft-365-marca-blanca/", "/white-label-attack-surface-report/", "/es/informe-superficie-ataque-marca-blanca/")
 
 
 class Q(SimpleHTTPRequestHandler):
@@ -27,9 +27,9 @@ class Q(SimpleHTTPRequestHandler):
 
 
 def main():
-    s = ThreadingHTTPServer(("127.0.0.1", 4450), functools.partial(Q, directory=str(ROOT / "site")))
+    s = ThreadingHTTPServer(("127.0.0.1", 5120), functools.partial(Q, directory=str(ROOT / "site")))
     threading.Thread(target=s.serve_forever, daemon=True).start()
-    base = "http://127.0.0.1:4450"
+    base = "http://127.0.0.1:5120"
     out = {"axe": {}}
     axe = Axe()
     shots = ROOT / "docs" / "capturas"

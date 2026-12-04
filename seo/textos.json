@@ -1,26 +1,50 @@
 {
   "/msp-partners/": {
-    "title": "White-label MSP technician: DMARC, M365, from US$40/h",
-    "description": "Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, attack-surface reports and N1/N2 tickets under your brand."
+    "title": "White-label IT technician for MSPs | Jeiperd",
+    "description": "Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, surface reports and N1/N2 tickets. Book a 15-min call."
   },
   "/alta/": {
     "title": "MSP partner intake: white-label technician form",
     "description": "Tell me about your MSP, your PSA/RMM and the first project you'd hand over. The form only opens an email for you to review; nothing goes to a server."
   },
   "/es/socios-msp/": {
-    "title": "Técnico de marca blanca para MSP: DMARC y M365, US$40/h",
-    "description": "Técnico remoto de marca blanca para MSP pequeños: DMARC a p=reject, revisiones de Microsoft 365, informes de superficie de ataque y tickets con su marca."
+    "title": "Técnico de TI de marca blanca para MSP | Jeiperd",
+    "description": "Técnico remoto de marca blanca para MSP pequeños: DMARC a p=reject, revisiones de Microsoft 365, informes de superficie y tickets. Agende 15 minutos."
   },
   "/es/alta/": {
     "title": "Alta de socio MSP: formulario de técnico marca blanca",
     "description": "Cuénteme sobre su MSP, su PSA/RMM y el primer proyecto que me pasaría. El formulario solo abre un correo para que lo revise; nada va a ningún servidor."
   },
   "/": {
-    "title": "White-label MSP technician: DMARC, M365, from US$40/h",
-    "description": "Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, attack-surface reports and N1/N2 tickets under your brand."
+    "title": "White-label IT technician for MSPs | Jeiperd",
+    "description": "Remote white-label technician for small MSPs: DMARC to p=reject, Microsoft 365 reviews, surface reports and N1/N2 tickets. Book a 15-min call."
   },
   "/es/": {
-    "title": "Técnico de marca blanca para MSP: DMARC y M365, US$40/h",
-    "description": "Técnico remoto de marca blanca para MSP pequeños: DMARC a p=reject, revisiones de Microsoft 365, informes de superficie de ataque y tickets con su marca."
+    "title": "Técnico de TI de marca blanca para MSP | Jeiperd",
+    "description": "Técnico remoto de marca blanca para MSP pequeños: DMARC a p=reject, revisiones de Microsoft 365, informes de superficie y tickets. Agende 15 minutos."
+  },
+  "/white-label-dmarc/": {
+    "title": "White-label DMARC to p=reject for MSPs | Jeiperd",
+    "description": "Staged DMARC migration to p=reject under your brand: sender inventory, SPF and DKIM fixes, close-out report. US$250 per domain. Book a 15-min call."
+  },
+  "/es/dmarc-marca-blanca/": {
+    "title": "DMARC de marca blanca para MSP | Jeiperd",
+    "description": "Migración DMARC por etapas a p=reject con su marca: inventario de remitentes, SPF y DKIM, informe de cierre. US$250 por dominio. Agende 15 minutos."
+  },
+  "/white-label-microsoft-365-review/": {
+    "title": "White-label Microsoft 365 review for MSPs | Jeiperd",
+    "description": "Read-only Microsoft 365 security review under your brand: MFA, admins, forwarding, legacy auth, sharing. US$200 per tenant. Book a 15-min call."
+  },
+  "/es/revision-microsoft-365-marca-blanca/": {
+    "title": "Revisión de Microsoft 365 de marca blanca para MSP",
+    "description": "Revisión de seguridad de Microsoft 365 en solo lectura y con su marca: MFA, administradores, reenvíos y uso compartido. US$200 por tenant. Agende 15 min."
+  },
+  "/white-label-attack-surface-report/": {
+    "title": "White-label attack surface report for MSPs | Jeiperd",
+    "description": "Passive monthly attack-surface report for each client, with your logo and a month-to-month diff. US$40 per client a month. Book a 15-min call."
+  },
+  "/es/informe-superficie-ataque-marca-blanca/": {
+    "title": "Informe de superficie de ataque marca blanca para MSP",
+    "description": "Informe mensual y pasivo de superficie de ataque para cada cliente, con su logo y comparación mes a mes. US$40 por cliente al mes. Agende 15 minutos."
   }
 }

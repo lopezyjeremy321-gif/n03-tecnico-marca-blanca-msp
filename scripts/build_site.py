@@ -31,8 +31,8 @@ ZONAS = [("Santo Domingo", -4), ("New York", -5), ("Madrid", 1)]
 T = {
     "en": {"path": "/msp-partners/", "other": "/es/socios-msp/", "ol": "Español", "title": "White-label IT and security technician for MSPs",
            "desc": "A remote white-label technician for small MSPs in the US and Spain: DMARC migrations, Microsoft 365 reviews, monthly attack-surface reports, cyber-insurance evidence and after-hours N1/N2 tickets, under your brand.",
-           "skip": "Skip to content", "tag": "N3 · White-label for MSPs", "reg": "Your brand · your PSA · your clients",
-           "h1": "Your clients see your logo. I do the work behind it.", "foco": "I do the work",
+           "skip": "Skip to content", "tag": "Jeremy López · Jeiperd Solutions", "reg": "Your brand, your PSA, your clients",
+           "h1": "White-label IT and security technician for MSPs",
            "hero": "I'm Jeremy, a technician in the Dominican Republic (UTC-4, the same hours as New York for most of the year). Small MSPs use me as their technical arm for the projects that never fit in the week: DMARC, Microsoft 365 reviews, monthly external reports and insurance evidence. Everything goes out with your logo, and your clients never hear from me.",
            "cta": "Estimate a package", "cta2": "Book 15 minutes",
            "franja_h": "Coverage, Monday to Friday", "franja_nota": "Winter time shown. The Dominican Republic does not change the clock; in summer New York and Madrid move one hour, so coverage becomes 08:00–18:00 in New York and 14:00–24:00 in Madrid.",
@@ -57,7 +57,7 @@ T = {
            "kit_h": "Partner kit", "kit_p": "Templates to read before we talk. They are drafts to review with your lawyer, not legal advice.",
            "kit": [("Mutual NDA (EN/ES)", "NDA-MUTUO.md"), ("White-label subcontractor agreement (EN/ES)", "ACUERDO-SUBCONTRATACION.md"), ("Service levels", "SLA.md"), ("Runbooks", "RUNBOOKS.md"), ("Timesheet template", "REGISTRO-HORAS.csv")],
            "muestras_h": "White-label samples", "muestras_p": "Generated with the brand of a fictitious MSP, “Caribe IT Partners (demo)”, and invented clients. This is how deliverables look with your logo and colors:",
-           "no_h": "What I don't do", "no": ["Contact your clients without your permission", "Sign contracts directly with your clients during our agreement and 12 months after", "Active scans, port scans or tests without written authorization", "Promise compliance or certify anything", "Share accounts or receive passwords by chat"],
+           "no_h": "What I don't do", "no": ["Contact your clients without your permission", "Sign contracts directly with your clients during our agreement and 12 months after", "Active scans, port scans or tests without written authorization", "Promise compliance or sign off on any audit", "Share accounts or receive passwords by chat"],
            "faq_h": "Questions", "faq": [("Do you have your own E&O insurance?", "Not yet: I work under your MSP's insurance and contract, as a subcontractor. I'm checking options with international brokers and will tell you when that changes."),
                                          ("What if you're unavailable?", "One person means limits. That's why there's no 24/7 and absences are announced ahead. Urgent work outside my hours is only by agreement."),
                                          ("Can we try it first?", "Yes: the 10-hour pilot on a real project, with the NDA signed first."),
@@ -65,8 +65,8 @@ T = {
            "contact_h": "Contact", "onb": "Partner intake form", "foot": "Jeremy López · Jeiperd Solutions · Santo Domingo Este, Dominican Republic (UTC-4)", "resumen": "2-page summary (PDF)"},
     "es": {"path": "/es/socios-msp/", "other": "/msp-partners/", "ol": "English", "title": "Técnico de TI y seguridad de marca blanca para MSPs",
            "desc": "Técnico remoto de marca blanca para MSPs pequeños de EE. UU. y España: migraciones DMARC, revisiones de Microsoft 365, informes mensuales de superficie de ataque, evidencias para seguros cibernéticos y tickets N1/N2, con su marca.",
-           "skip": "Saltar al contenido", "tag": "N3 · Marca blanca para MSPs", "reg": "Su marca · su PSA · sus clientes",
-           "h1": "Sus clientes ven su logo. Yo hago el trabajo detrás.", "foco": "Yo hago el trabajo",
+           "skip": "Saltar al contenido", "tag": "Jeremy López · Jeiperd Solutions", "reg": "Su marca, su PSA, sus clientes",
+           "h1": "Técnico de TI y seguridad de marca blanca para MSPs",
            "hero": "Soy Jeremy, técnico en República Dominicana (UTC-4, la misma hora que Nueva York buena parte del año). Los MSPs pequeños me usan como brazo técnico para los proyectos que nunca caben en la semana: DMARC, revisiones de Microsoft 365, informes externos mensuales y evidencias para el seguro. Todo sale con su logo y sus clientes nunca saben de mí.",
            "cta": "Calcule un paquete", "cta2": "Agenda 15 minutos",
            "franja_h": "Cobertura, de lunes a viernes", "franja_nota": "Se muestra el horario de invierno. República Dominicana no cambia la hora; en verano Nueva York y Madrid adelantan una hora y la cobertura pasa a 08:00–18:00 en Nueva York y 14:00–24:00 en Madrid.",
@@ -104,10 +104,172 @@ MUESTRAS = [("informe-mensual", {"en": "Monthly client report", "es": "Informe m
             ("revision-m365", {"en": "Microsoft 365 review", "es": "Revisión de Microsoft 365"}), ("hoja-horas", {"en": "Timesheet", "es": "Hoja de horas"})]
 
 
-def head(lang, title, desc, path):
+# Páginas propias de cada producto de marca blanca con enlace de Creem. Solo hechos del repo: RUNBOOKS.md, precios.py,
+# CREEM-PRODUCTOS.md y las muestras de plantillas/salida/. El paquete de evidencias para seguro no tiene página: el repo
+# solo lo describe en una línea (ver DECISIONES.md).
+CREEM = json.loads((ROOT / "negocio" / "creem-links.json").read_text(encoding="utf-8"))
+creem_url = lambda trozo: next(l["url"] for l in CREEM if trozo in l["nombre"])
+PRODUCTOS = {
+    "dmarc": {
+        "creem": "DMARC", "muestra": "cierre-dmarc", "caso": "P2",
+        "en": {"path": "/white-label-dmarc/", "h1": "White-label DMARC to p=reject for MSPs",
+               "intro": "A staged DMARC migration for one of your clients' domains, done by me and delivered under your brand: sender inventory, SPF and DKIM fixes, and a move from p=none to p=reject without losing legitimate mail. You resell it at your own price and your client never hears from me.",
+               "precio": "US$250 per domain, one-time, up to 8 senders. Wholesale price: you set the price for your client.",
+               "cta": "Order one domain for US$250",
+               "inc_h": "What's included", "inc": [
+                   "Publishing p=none with aggregate reports (rua) sent to your reporting mailbox, or to mine if you authorize it.",
+                   "Two to three weeks of reports to list every service that sends mail as the domain.",
+                   "SPF fixed to stay within 10 DNS lookups, and DKIM set up for each sender.",
+                   "A staged policy: quarantine pct=25, then quarantine, then reject. Each step waits until at least 98% of legitimate mail passes DMARC.",
+                   "A close-out report with your logo: stages with dates, authorized senders and maintenance notes."],
+               "pasos_h": "How the migration runs", "pasos": [
+                   "You confirm in writing that you manage the domain and what I am allowed to do.",
+                   "I warn you before every DNS change. The change is made by whoever holds DNS access under our agreement.",
+                   "Every hour is logged against a ticket in your PSA.",
+                   "You send the close-out report to your client. My name does not appear on it."],
+               "muestra_h": "Sample deliverable", "muestra_p": "DMARC close-out made for a fictitious MSP, “Caribe IT Partners (demo)”, and an invented client:",
+               "muestra_n": "DMARC migration close-out (PDF)", "caso_p": "Public case with the method:",
+               "no": ["Talking to your client unless you ask me to", "Active scans or tests without written authorization", "Promising compliance with any law or standard"]},
+        "es": {"path": "/es/dmarc-marca-blanca/", "h1": "DMARC de marca blanca a p=reject para MSPs",
+               "intro": "Migración DMARC por etapas para un dominio de sus clientes, hecha por mí y entregada con su marca: inventario de remitentes, arreglos de SPF y DKIM y paso de p=none a p=reject sin perder correo legítimo. Usted la revende al precio que quiera y su cliente nunca sabe de mí.",
+               "precio": "US$250 por dominio, pago único, hasta 8 remitentes. Precio mayorista: usted pone el precio a su cliente.",
+               "cta": "Contratar un dominio por US$250",
+               "inc_h": "Qué incluye", "inc": [
+                   "Publicar p=none con informes agregados (rua) hacia el buzón de informes de su MSP, o hacia el mío si usted lo autoriza.",
+                   "De dos a tres semanas de informes para listar cada servicio que envía correo con el dominio.",
+                   "SPF corregido para no pasar de 10 consultas DNS y DKIM configurado por remitente.",
+                   "Política por etapas: quarantine pct=25, luego quarantine y luego reject. Cada paso espera a que al menos el 98 % del correo legítimo pase DMARC.",
+                   "Informe de cierre con su logo: etapas con fechas, remitentes autorizados y notas de mantenimiento."],
+               "pasos_h": "Cómo se hace la migración", "pasos": [
+                   "Usted confirma por escrito que gestiona el dominio y qué puedo hacer.",
+                   "Le aviso antes de cada cambio DNS. El cambio lo hace quien tenga el acceso al DNS según nuestro acuerdo.",
+                   "Cada hora queda registrada contra un ticket en su PSA.",
+                   "Usted envía el informe de cierre a su cliente. Mi nombre no aparece."],
+               "muestra_h": "Muestra del entregable", "muestra_p": "Cierre DMARC hecho para un MSP ficticio, «Caribe IT Partners (demo)», y un cliente inventado:",
+               "muestra_n": "Cierre de migración DMARC (PDF)", "caso_p": "Caso público con el método:",
+               "no": ["Hablar con su cliente salvo que usted me lo pida", "Escaneos activos o pruebas sin autorización escrita", "Prometer cumplimiento de ninguna ley o norma"]}},
+    "m365": {
+        "creem": "Microsoft 365", "muestra": "revision-m365", "caso": None,
+        "en": {"path": "/white-label-microsoft-365-review/", "h1": "White-label Microsoft 365 security review for MSPs",
+               "intro": "A read-only security review of one Microsoft 365 tenant, delivered with your logo: MFA gaps, admin accounts, external forwarding, legacy authentication and sharing, with a prioritized fix plan. You resell it at your own price.",
+               "precio": "US$200 per tenant, one-time, up to 50 users. Wholesale price: you set the price for your client.",
+               "cta": "Order one tenant for US$200",
+               "inc_h": "What I check", "inc": [
+                   "MFA for each user and conditional access.",
+                   "Global admins: 2 or fewer, on separate accounts.",
+                   "Legacy authentication.",
+                   "Forwarding rules to external domains and transport rules.",
+                   "Unified audit log.",
+                   "External sharing and “anyone” links.",
+                   "Anti-phishing, Safe Links and Safe Attachments policies.",
+                   "Whether mailbox and OneDrive backups have been tested."],
+               "pasos_h": "How the review runs", "pasos": [
+                   "You give me a named account with the Global Reader and Security Reader roles and MFA. Never a global admin.",
+                   "Credentials only through your password manager, never by chat or email.",
+                   "The report marks each control as met, pending or not met and ends with numbered priorities.",
+                   "The review changes nothing in the tenant. Any fix is approved by you in a separate work order."],
+               "muestra_h": "Sample deliverable", "muestra_p": "Microsoft 365 review made for a fictitious MSP, “Caribe IT Partners (demo)”, and an invented client:",
+               "muestra_n": "Microsoft 365 review (PDF)", "caso_p": "",
+               "no": ["Changes in the tenant during the review", "Talking to your client unless you ask me to", "Promising compliance with any law or standard"]},
+        "es": {"path": "/es/revision-microsoft-365-marca-blanca/", "h1": "Revisión de seguridad de Microsoft 365 de marca blanca para MSPs",
+               "intro": "Revisión de seguridad en solo lectura de un tenant de Microsoft 365, entregada con su logo: MFA pendiente, cuentas de administrador, reenvío externo, autenticación heredada y uso compartido, con un plan de arreglos por prioridad. Usted la revende al precio que quiera.",
+               "precio": "US$200 por tenant, pago único, hasta 50 usuarios. Precio mayorista: usted pone el precio a su cliente.",
+               "cta": "Contratar un tenant por US$200",
+               "inc_h": "Qué reviso", "inc": [
+                   "MFA de cada usuario y acceso condicional.",
+                   "Administradores globales: 2 o menos, con cuentas separadas.",
+                   "Autenticación heredada.",
+                   "Reglas de reenvío a dominios externos y reglas de transporte.",
+                   "Registro de auditoría unificado.",
+                   "Uso compartido externo y enlaces «cualquiera».",
+                   "Directivas antiphishing, Safe Links y Safe Attachments.",
+                   "Si las copias de buzones y OneDrive se han probado."],
+               "pasos_h": "Cómo se hace la revisión", "pasos": [
+                   "Usted me da una cuenta nominal con los roles de lector global (Global Reader) y lector de seguridad, con MFA. Nunca administrador global.",
+                   "Las credenciales, solo por su gestor de contraseñas; nunca por chat ni correo.",
+                   "El informe marca cada control como cumplido, pendiente o no cumplido y termina con prioridades numeradas.",
+                   "La revisión no cambia nada en el tenant. Cualquier arreglo lo aprueba usted en otra orden de trabajo."],
+               "muestra_h": "Muestra del entregable", "muestra_p": "Revisión de Microsoft 365 hecha para un MSP ficticio, «Caribe IT Partners (demo)», y un cliente inventado:",
+               "muestra_n": "Revisión de Microsoft 365 (PDF)", "caso_p": "",
+               "no": ["Cambios en el tenant durante la revisión", "Hablar con su cliente salvo que usted me lo pida", "Prometer cumplimiento de ninguna ley o norma"]}},
+    "sup": {
+        "creem": "surface report", "muestra": "informe-mensual", "caso": "P11",
+        "en": {"path": "/white-label-attack-surface-report/", "h1": "White-label monthly attack surface report for MSPs",
+               "intro": "A passive external attack-surface report for each of your clients, every month, with a month-to-month comparison and your logo on it. Nothing is scanned actively: I only look at what is already public on the internet.",
+               "precio": "US$40 per client per month. Wholesale price: you set the price for your client.",
+               "cta": "Order one client for US$40 a month",
+               "inc_h": "What the report covers", "inc": [
+                   "Public certificates from Certificate Transparency logs, which reveal subdomains and expiry dates.",
+                   "DNS records.",
+                   "Mail protections (SPF, DKIM, DMARC) and browser protections such as HSTS.",
+                   "A check against CISA's Known Exploited Vulnerabilities (KEV) catalog.",
+                   "A month-to-month diff: new findings and resolved findings, each with severity and next step."],
+               "pasos_h": "How it runs", "pasos": [
+                   "Only with the end client's written authorization, which you keep.",
+                   "Passive review only: no port scans and no active tests.",
+                   "You receive the report with your logo every month and send it to your client.",
+                   "My name does not appear on it."],
+               "muestra_h": "Sample deliverable", "muestra_p": "Monthly client report made for a fictitious MSP, “Caribe IT Partners (demo)”, and an invented client. This sample also shows DMARC and Microsoft 365 data, which come from the other services:",
+               "muestra_n": "Monthly client report (PDF)", "caso_p": "Public case with the method:",
+               "no": ["Port scans or active tests", "Reviewing domains without the end client's written authorization", "Promising that a client is secure or compliant"]},
+        "es": {"path": "/es/informe-superficie-ataque-marca-blanca/", "h1": "Informe mensual de superficie de ataque de marca blanca para MSPs",
+               "intro": "Informe externo y pasivo de superficie de ataque para cada uno de sus clientes, cada mes, con comparación mes a mes y su logo. No se escanea nada de forma activa: solo miro lo que ya es público en internet.",
+               "precio": "US$40 por cliente al mes. Precio mayorista: usted pone el precio a su cliente.",
+               "cta": "Contratar un cliente por US$40 al mes",
+               "inc_h": "Qué cubre el informe", "inc": [
+                   "Los registros públicos de Certificate Transparency, que muestran subdominios y fechas de caducidad de los TLS.",
+                   "Registros DNS.",
+                   "Protecciones del correo (SPF, DKIM, DMARC) y del navegador, como HSTS.",
+                   "Cruce con el catálogo de vulnerabilidades explotadas conocidas de CISA (KEV).",
+                   "Comparación mes a mes: hallazgos nuevos y resueltos, cada uno con gravedad y siguiente paso."],
+               "pasos_h": "Cómo funciona", "pasos": [
+                   "Solo con la autorización escrita del cliente final, que guarda usted.",
+                   "Solo revisión pasiva: sin escaneo de puertos ni pruebas activas.",
+                   "Recibe cada mes el informe con su logo y se lo envía a su cliente.",
+                   "Mi nombre no aparece."],
+               "muestra_h": "Muestra del entregable", "muestra_p": "Informe mensual hecho para un MSP ficticio, «Caribe IT Partners (demo)», y un cliente inventado. Esta muestra también trae datos de DMARC y Microsoft 365, que salen de los otros servicios:",
+               "muestra_n": "Informe mensual del cliente (PDF)", "caso_p": "Caso público con el método:",
+               "no": ["Escaneos de puertos o pruebas activas", "Revisar dominios sin la autorización escrita del cliente final", "Prometer que un cliente está seguro o cumple una norma"]}},
+}
+PT = {"en": {"volver": "White-label technician for MSPs", "precio_h": "Price and how to order", "como_h": "How we work together", "cal": "book 15 minutes first",
+             "o": "or", "no_h": "Not included", "otros": "Other white-label services", "horario": "I work Monday to Friday, 08:00 to 18:00 in Santo Domingo (UTC-4). No 24/7.",
+             "piloto": "First project with me? There is a 10-hour pilot for US$400, and you can estimate a whole month on the main page:"},
+      "es": {"volver": "Técnico de marca blanca para MSPs", "precio_h": "Precio y cómo contratar", "como_h": "Cómo trabajamos", "cal": "agende 15 minutos antes",
+             "o": "o", "no_h": "Lo que no incluye", "otros": "Otros servicios de marca blanca", "horario": "Trabajo de lunes a viernes, de 08:00 a 18:00 en Santo Domingo (UTC-4). Sin 24/7.",
+             "piloto": "¿Primer proyecto conmigo? Hay un piloto de 10 horas por US$400, y en la página principal puede calcular un mes completo:"}}
+
+
+def producto(lang: str, clave: str) -> str:
+    pr, t, pt = PRODUCTOS[clave], T[lang], PT[lang]
+    d = pr[lang]
+    otro = "es" if lang == "en" else "en"
+    alt = (pr["en"]["path"], pr["es"]["path"])
+    ld = {"@context": "https://schema.org", "@type": "Service", "name": d["h1"], "description": d["intro"], "areaServed": ["US", "ES"],
+          "provider": {"@type": "Person", "name": "Jeremy López", "email": MAIL}}
+    caso = (f'<p>{E(d["caso_p"])} <a href="{CASOS[pr["caso"]]}{"/es/" if lang == "es" else "/"}">{pr["caso"]}</a></p>' if pr["caso"] else "")
+    otros = "".join(f'<li><a href="{PRODUCTOS[k][lang]["path"]}">{E(PRODUCTOS[k][lang]["h1"])}</a></li>' for k in PRODUCTOS if k != clave)
+    return head(lang, d["h1"], d["intro"], d["path"], alt) + f"""<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
+<body><a class="skip" href="#main">{t["skip"]}</a>
+<header class="hallmark"><div class="bar"><a class="tag" href="{t["path"]}">{pt["volver"]}</a><a href="{pr[otro]["path"]}" hreflang="{otro}" lang="{otro}">{t["ol"]}</a></div>
+<div class="hero solo"><div><h1>{E(d["h1"])}</h1><p>{E(d["intro"])}</p><p class="precio-linea">{E(d["precio"])}</p>
+<p class="acciones"><a class="cta" href="{creem_url(pr["creem"])}" rel="noopener">{E(d["cta"])}</a> <span>{pt["o"]} <a href="{CAL}">{pt["cal"]}</a></span></p></div></div></header>
+<main id="main" class="wrap">
+<section aria-labelledby="h-inc"><h2 id="h-inc">{E(d["inc_h"])}</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in d["inc"])}</ul></section>
+<section aria-labelledby="h-pasos"><h2 id="h-pasos">{E(d["pasos_h"])}</h2><ol>{"".join(f"<li>{E(x)}</li>" for x in d["pasos"])}</ol></section>
+<section aria-labelledby="h-mu"><h2 id="h-mu">{E(d["muestra_h"])}</h2><p class="lead">{E(d["muestra_p"])}</p>
+<p><a href="/muestras/{pr["muestra"]}-{lang}.pdf">{E(d["muestra_n"])}</a></p>{caso}</section>
+<section id="comprar" aria-labelledby="h-precio"><h2 id="h-precio">{pt["precio_h"]}</h2><p>{E(d["precio"])}</p>
+<ol>{"".join(f"<li>{E(x)}</li>" for x in t["como"])}</ol><p>{pt["horario"]}</p><p>{pt["piloto"]} <a href="{t["path"]}#calculadora">{E(t["calc_h"])}</a></p>
+<h3>{pt["no_h"]}</h3><ul class="no">{"".join(f"<li>{E(x)}</li>" for x in d["no"])}</ul></section>
+<section id="contacto" aria-labelledby="h-otros"><h2 id="h-otros">{pt["otros"]}</h2><ul>{otros}<li><a href="{t["path"]}">{pt["volver"]}</a></li></ul>
+<p><a href="mailto:{MAIL}">{MAIL}</a></p></section>
+</main><footer class="wrap"><p>{t["foot"]} · <a href="{REPO}">GitHub</a></p></footer></body></html>"""
+
+
+def head(lang, title, desc, path, alt=("/msp-partners/", "/es/socios-msp/")):
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{URL}{path}">
-<link rel="alternate" hreflang="en" href="{URL}/msp-partners/"><link rel="alternate" hreflang="es" href="{URL}/es/socios-msp/"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<link rel="alternate" hreflang="en" href="{URL}{alt[0]}"><link rel="alternate" hreflang="es" href="{URL}{alt[1]}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="{URL}/og.png"><meta name="theme-color" content="#0c1420"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css">"""
 
 
@@ -128,8 +290,10 @@ def precios(lang) -> str:
 def page(lang: str) -> str:
     t = T[lang]
     es = lang == "es"
-    h1 = E(t["h1"]).replace(E(t["foco"]), f'<span class="foco">{E(t["foco"])}</span>')
-    que = "".join(f'<li><h3>{E(a)}</h3><p>{E(b)}{f" <a href={chr(34)}{CASOS[c]}{"/es/" if es else "/"}{chr(34)}>{c}</a>" if c else ""}</p></li>' for a, b, c in t["que"])
+    h1 = E(t["h1"])
+    claves = ("dmarc", "m365", "sup", None, None)
+    titulo_que = lambda a, k: f'<a href="{PRODUCTOS[k][lang]["path"]}">{E(a)}</a>' if k else E(a)
+    que = "".join(f'<li><h3>{titulo_que(a, k)}</h3><p>{E(b)}{f" <a href={chr(34)}{CASOS[c]}{"/es/" if es else "/"}{chr(34)}>{c}</a>" if c else ""}</p></li>' for (a, b, c), k in zip(t["que"], claves))
     sla = "".join(f"<tr><th scope=\"row\">{E(a)}</th><td>{E(b)}</td></tr>" for a, b in t["sla"])
     campos = [("dmarc", t["c_dmarc"], 3), ("m365", t["c_m365"], 2), ("sup", t["c_sup"], 10), ("seg", t["c_seg"], 1), ("horas", t["c_horas"], 8)]
     calc = "".join(f'<label for="c-{n}">{E(et)}</label><input id="c-{n}" name="{n}" type="number" min="0" max="500" step="1" value="{v}" inputmode="numeric">' for n, et, v in campos)
@@ -140,14 +304,14 @@ def page(lang: str) -> str:
     return head(lang, t["title"], t["desc"], t["path"]) + f"""<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">{t["skip"]}</a>
 <header class="hallmark"><div class="bar"><span class="tag">{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["ol"]}</a></div>
-<div class="hero"><div><p class="registro">{t["reg"]}</p><h1>{h1}</h1><p>{E(t["hero"])}</p>
+<div class="hero"><div><h1>{h1}</h1><p>{E(t["hero"])}</p>
 <p><a class="cta" href="#calculadora">{t["cta"]}</a><a class="cta sec" href="{CAL}">{t["cta2"]}</a></p></div>{franja(t)}</div></header>
 <main id="main" class="wrap">
 <section aria-labelledby="h-que"><h2 id="h-que">{t["que_h"]}</h2><ul class="servicios">{que}</ul></section>
 <section aria-labelledby="h-como"><h2 id="h-como">{t["como_h"]}</h2><ol>{"".join(f"<li>{E(x)}</li>" for x in t["como"])}</ol><h3>{t["stack_h"]}</h3><p class="lead">{E(t["stack"])}</p></section>
 <section aria-labelledby="h-sla"><h2 id="h-sla">{t["sla_h"]}</h2><table class="sla">{sla}</table></section>
 <section id="calculadora" aria-labelledby="h-calc"><h2 id="h-calc">{t["calc_h"]}</h2><p class="lead">{E(t["calc_p"])}</p>
-<form id="calc" class="calc" data-ad="{E(t["c_ad"])}" data-bloque="{E(t["c_bloque"])}" data-ret="{E(t["c_ret"])}" data-lang="{lang}">{calc}<button class="cta" type="submit">{t["c_btn"]}</button></form>
+<form id="calc" class="calc" data-ad="{E(t["c_ad"])}" data-bloque="{E(t["c_bloque"])}" data-ret="{E(t["c_ret"])}" data-lang="{lang}">{calc}<button class="cta sec" type="submit">{t["c_btn"]}</button></form>
 <div id="calc-out" class="calc-out" aria-live="polite"><p><span>{t["c_unico"]}</span> <b id="o-unico">—</b></p><p><span>{t["c_mes"]}</span> <b id="o-mes">—</b></p><p><span>{t["c_rec"]}</span> <b id="o-rec">—</b></p></div></section>
 <section aria-labelledby="h-price"><h2 id="h-price">{t["price_h"]}</h2><div class="precios">{precios(lang)}</div><p>{E(t["pilot"])}</p></section>
 <section aria-labelledby="h-mu"><h2 id="h-mu">{t["muestras_h"]}</h2><p class="lead">{E(t["muestras_p"])}</p>
@@ -198,6 +362,11 @@ def main():
     for lang, rutas in (("en", ("", "msp-partners")), ("es", ("es", "es/socios-msp"))):
         for r in rutas:
             (SITE / r / "index.html").write_text(page(lang), encoding="utf-8")
+    for clave, pr in PRODUCTOS.items():
+        for lang in ("en", "es"):
+            destino = SITE / pr[lang]["path"].strip("/") / "index.html"
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_text(producto(lang, clave), encoding="utf-8")
     (SITE / "alta" / "index.html").write_text(alta("en"), encoding="utf-8")
     (SITE / "es" / "alta" / "index.html").write_text(alta("es"), encoding="utf-8")
     from playwright.sync_api import sync_playwright
@@ -211,7 +380,7 @@ def main():
     shutil.copy(muestras / "informe-mensual-en.png", SITE / "og.png")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /alta/\nDisallow: /es/alta/\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8")
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                      + "".join(f"<url><loc>{URL}{p}</loc></url>" for p in ("/msp-partners/", "/es/socios-msp/")) + "</urlset>\n", encoding="utf-8")
+                                      + "".join(f"<url><loc>{URL}{p}</loc></url>" for p in ("/msp-partners/", "/es/socios-msp/", *(pr[l]["path"] for pr in PRODUCTOS.values() for l in ("en", "es")))) + "</urlset>\n", encoding="utf-8")
     print("site/ listo:", sum(1 for _ in SITE.rglob("*") if _.is_file()), "archivos")
 
 

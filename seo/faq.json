@@ -402,5 +402,1217 @@
       "q": "¿Cómo empezamos a trabajar juntos como MSP socio?",
       "a": "Agende una llamada de 15 minutos o llene el formulario de alta, que solo prepara un correo para que usted lo envíe. Vemos sus clientes, su PSA/RMM, el primer proyecto y las horas que necesita, y después firmamos el NDA y el acuerdo."
     }
+  ],
+  "/white-label-dmarc/": [
+    {
+      "q": "What exactly do I get when I order a white-label DMARC project for one client domain?",
+      "a": "A sender inventory built from aggregate reports, SPF and DKIM fixes for each sender, a staged move from p=none to p=reject, and a close-out report with your MSP's logo. The price is US$250 per domain, up to 8 senders."
+    },
+    {
+      "q": "Is the US$250 white-label DMARC price per domain or per client?",
+      "a": "Per domain. A client with several domains that send mail needs one project per domain."
+    },
+    {
+      "q": "Can my MSP resell the DMARC migration to clients at our own price?",
+      "a": "Yes. US$250 is a wholesale price: you bill your client whatever you decide, under your brand, and your client never sees my price or my name."
+    },
+    {
+      "q": "How do I pay for a white-label DMARC project and who sends the invoice?",
+      "a": "You pay with the Creem checkout link on the page. Creem is the merchant of record, so it handles the tax and the invoice for the purchase."
+    },
+    {
+      "q": "Do we have to sign anything before you work on a client domain's DMARC?",
+      "a": "Yes. A mutual NDA and the white-label subcontractor agreement come first, and your MSP confirms in writing that it manages the domain and what I am allowed to do."
+    },
+    {
+      "q": "What counts as a sender in the 'up to 8 senders' limit of the DMARC price?",
+      "a": "Each service that sends mail using the domain in the From address: the main mailbox provider, a newsletter tool, a CRM or invoicing system, a web form and so on."
+    },
+    {
+      "q": "Which sending services usually turn up when you inventory a small business domain?",
+      "a": "Usually the mailbox provider plus a few platforms the client forgot about. The demo close-out lists Microsoft 365, Mailchimp, a CRM invoicing tool and a web form, for a fictitious client."
+    },
+    {
+      "q": "Why start a DMARC project at p=none instead of going straight to p=reject?",
+      "a": "p=none changes nothing in delivery; it only asks receivers to send reports. That lets me see every service sending as the domain before any policy can block mail."
+    },
+    {
+      "q": "What is the rua tag in a DMARC record and whose mailbox should receive the reports?",
+      "a": "rua tells receivers where to send daily aggregate reports. In this project they go to your MSP's reporting mailbox, or to mine only if you authorize it."
+    },
+    {
+      "q": "Do I need an extra DNS record when DMARC reports go to a domain different from the client's?",
+      "a": "Generally yes. When the rua address is on another domain, that receiving domain has to publish a TXT record authorizing it, or many receivers will not send the reports there."
+    },
+    {
+      "q": "What does pct=25 mean in a DMARC quarantine policy?",
+      "a": "It asks receivers to apply quarantine to roughly a quarter of the messages that fail DMARC. It is a gentle first step before full quarantine and then reject."
+    },
+    {
+      "q": "How do you decide when a domain is ready for the next DMARC stage?",
+      "a": "The reports have to show that at least 98% of legitimate mail passes DMARC. Until then the domain stays where it is and I keep fixing senders."
+    },
+    {
+      "q": "What is DMARC alignment and why can SPF pass while DMARC still fails?",
+      "a": "DMARC needs SPF or DKIM to pass for the same domain shown in the From address. A platform can pass SPF for its own bounce domain and still fail DMARC because that domain is not the client's."
+    },
+    {
+      "q": "Why is DKIM more reliable than SPF when email gets forwarded?",
+      "a": "Forwarding sends the message from a new server, so SPF usually fails. A DKIM signature travels with the message and normally survives if the content is not changed."
+    },
+    {
+      "q": "What happens to SPF when a domain has too many include statements?",
+      "a": "SPF allows at most 10 DNS lookups. Past that, receivers return a permanent error and SPF stops helping DMARC, so the project leaves the record within 10 lookups."
+    },
+    {
+      "q": "How do you cut SPF lookups without dropping a legitimate sender?",
+      "a": "Usual options are removing includes for services that no longer send and relying on aligned DKIM for platforms that support it. The choice depends on what the inventory shows."
+    },
+    {
+      "q": "Who publishes the DNS records during a white-label DMARC project?",
+      "a": "Whoever holds DNS access under our agreement: your team or me. Either way I tell you about every change before it is made."
+    },
+    {
+      "q": "What if the client's DNS is managed by someone outside my MSP?",
+      "a": "The record still has to be published by whoever holds that access. I prepare each change and warn you first; your MSP decides how to coordinate with that third party."
+    },
+    {
+      "q": "What happens if a new sending service appears halfway through the migration?",
+      "a": "It goes into the inventory and gets SPF or DKIM set up before the domain moves on. The stage waits until legitimate mail passes again."
+    },
+    {
+      "q": "What is in the DMARC close-out report you deliver to my MSP?",
+      "a": "The stages with their dates, each authorized sender with how it authenticates (SPF, DKIM or both), and maintenance notes, all with your logo, colors and contact details."
+    },
+    {
+      "q": "Can I see a sample DMARC close-out report before ordering?",
+      "a": "Yes. The page links a PDF made for a fictitious MSP, Caribe IT Partners (demo), and an invented client, in English and in Spanish."
+    },
+    {
+      "q": "Will my client see your name anywhere in the DMARC deliverables?",
+      "a": "No. Reports carry your MSP's logo, colors and contact details, and my name does not appear on them."
+    },
+    {
+      "q": "Can the DMARC close-out be written in Spanish for a client in Spain or Latin America?",
+      "a": "Yes. Deliverables are written in English or Spanish; I am a native Spanish speaker."
+    },
+    {
+      "q": "What information does my MSP need to give you to start a DMARC project?",
+      "a": "The domain, who hosts its DNS, the Microsoft 365 or Workspace tenant if there is one, the services you know send mail, and your contact for approving changes."
+    },
+    {
+      "q": "Will you contact my client's staff to find out which tools send email?",
+      "a": "Not without your permission. Questions about unknown senders go to your team, and you decide whether to ask the client."
+    },
+    {
+      "q": "How is the work on a fixed-price DMARC project recorded in our PSA?",
+      "a": "Each work session is logged against a ticket in your PSA, so you can see what was done even though the price per domain is fixed."
+    },
+    {
+      "q": "How long does a domain stay at p=none collecting DMARC reports?",
+      "a": "Two to three weeks of reports before the first enforcement step, so that monthly or occasional senders have time to show up."
+    },
+    {
+      "q": "What maintenance does a domain need after it reaches DMARC p=reject?",
+      "a": "Any new service that sends mail as the domain must be set up with SPF or DKIM before it starts sending, and the DMARC reports should keep being reviewed. The close-out spells this out."
+    },
+    {
+      "q": "Does DMARC p=reject stop every phishing email that uses my client's name?",
+      "a": "No. It protects the exact domain. Lookalike domains and emails that only fake the display name are not blocked by the client's DMARC record."
+    },
+    {
+      "q": "Does a DMARC policy on the main domain also cover its subdomains?",
+      "a": "By default subdomains without their own DMARC record follow the main policy, and the sp tag can set a different one for them. The inventory shows whether any subdomain sends mail."
+    },
+    {
+      "q": "Should a client's parked domains that never send email get DMARC too?",
+      "a": "It is common practice: a domain that never sends can publish p=reject with an SPF record that allows no senders, so nobody can use it for spoofing."
+    },
+    {
+      "q": "What is the difference between DMARC aggregate and forensic reports?",
+      "a": "Aggregate reports (rua) are daily summaries of who sent mail as the domain and whether it passed. Forensic reports (ruf) are per-message copies that many providers do not send. The project works from aggregate reports."
+    },
+    {
+      "q": "Does a white-label DMARC project need access to my client's Microsoft 365 tenant?",
+      "a": "Only if Microsoft 365 sends mail for the domain and DKIM has to be turned on there. Access is a named account with MFA, shared through your password manager."
+    },
+    {
+      "q": "Is BIMI part of the white-label DMARC project?",
+      "a": "No, it is not in the listed scope. BIMI shows a brand logo in some inboxes and needs the domain at an enforcing DMARC policy first, so the project is a prerequisite for it."
+    },
+    {
+      "q": "What does a DMARC record actually look like?",
+      "a": "It is a TXT record at _dmarc.yourdomain that starts with v=DMARC1 and sets the policy (p=none, quarantine or reject), where reports go (rua) and optional tags such as pct and sp."
+    },
+    {
+      "q": "How can my MSP explain to a client why their domain needs p=reject?",
+      "a": "Without an enforcing policy, anyone can send mail showing the client's domain as the sender. p=reject asks receiving servers to refuse messages that fail the check."
+    },
+    {
+      "q": "What is the first step after the NDA is signed on a DMARC project?",
+      "a": "Publishing p=none with the rua address pointing to your reporting mailbox, so the reports start arriving while I gather the inventory with your team."
+    },
+    {
+      "q": "Will changing DMARC affect the email my client receives?",
+      "a": "No. The client's DMARC record tells other servers how to treat mail that claims to come from the client. Incoming mail is handled by the client's own mail filtering."
+    },
+    {
+      "q": "What if a legitimate platform cannot sign DKIM with the client's domain?",
+      "a": "Then it needs to pass aligned SPF instead. If it can do neither, I flag it in the inventory before any enforcement step so your MSP can decide what to do with that sender."
+    },
+    {
+      "q": "What do you do if the DMARC reports show someone actively spoofing the domain?",
+      "a": "I stop and warn your MSP through its urgent channel within one hour during my working hours, keep the evidence untouched and follow your incident plan."
+    },
+    {
+      "q": "How do you store my client's DMARC data and when is it deleted?",
+      "a": "In an encrypted client folder outside any repository, and it is deleted 30 days after the task is closed."
+    },
+    {
+      "q": "Can you send the DMARC close-out straight to my client?",
+      "a": "No. The report goes to your MSP and you send it to your client. I don't talk to your clients unless you ask me to."
+    },
+    {
+      "q": "Can a DMARC migration be the first project of the 10-hour pilot?",
+      "a": "Yes. The pilot (US$400) is meant for a first real project, and a DMARC migration is one of the services it can cover. The NDA is signed before any access."
+    },
+    {
+      "q": "What time zone do you work in for coordinating DNS changes?",
+      "a": "Santo Domingo, UTC-4 all year, Monday to Friday from 08:00 to 18:00. Changes are planned inside those hours with your team."
+    },
+    {
+      "q": "What is the difference between DMARC p=none and having no DMARC record at all?",
+      "a": "With p=none you still get reports showing who sends as the domain. With no record there is no policy and no reports, so you cannot see spoofing or misconfigured senders."
+    },
+    {
+      "q": "Do MX records change during a DMARC migration?",
+      "a": "No. DMARC, SPF and DKIM live in TXT or CNAME records. The MX records that route incoming mail are not part of the project."
+    },
+    {
+      "q": "Does a white-label DMARC project include active scans of my client's network?",
+      "a": "No. The work uses DNS records and DMARC reports. Active scans or tests are never done without written authorization."
+    },
+    {
+      "q": "Does reaching p=reject mean my client's email is compliant with a law?",
+      "a": "No. p=reject is a technical control on the domain. I don't promise compliance with any law or standard, and this is not legal advice."
+    },
+    {
+      "q": "Where can I see a public case of the DMARC method you use?",
+      "a": "The page links P2, a public DMARC lab project that shows the method used for sender inventory and staged policies."
+    },
+    {
+      "q": "Can I order DMARC together with a Microsoft 365 review for the same client?",
+      "a": "Yes. They are separate products: US$250 per domain for DMARC and US$200 per tenant for the Microsoft 365 review, each with its own page and checkout."
+    }
+  ],
+  "/es/dmarc-marca-blanca/": [
+    {
+      "q": "¿Qué recibo exactamente al contratar un proyecto DMARC de marca blanca para un dominio de un cliente?",
+      "a": "Un inventario de remitentes hecho con los informes agregados, arreglos de SPF y DKIM por remitente, el paso por etapas de p=none a p=reject y un informe de cierre con el logo de su MSP. Cuesta US$250 por dominio, hasta 8 remitentes."
+    },
+    {
+      "q": "¿El precio de US$250 del DMARC de marca blanca es por dominio o por cliente?",
+      "a": "Por dominio. Un cliente con varios dominios que envían correo necesita un proyecto por cada dominio."
+    },
+    {
+      "q": "¿Mi MSP puede revender la migración DMARC a sus clientes al precio que quiera?",
+      "a": "Sí. US$250 es precio mayorista: usted cobra a su cliente lo que decida, con su marca, y su cliente nunca ve mi precio ni mi nombre."
+    },
+    {
+      "q": "¿Cómo pago un proyecto DMARC de marca blanca y quién emite la factura?",
+      "a": "Se paga con el enlace de Creem de la página. Creem es el comercio registrado, así que se ocupa de los impuestos y de la factura de la compra."
+    },
+    {
+      "q": "¿Hay que firmar algo antes de que trabaje en el DMARC de un dominio de un cliente?",
+      "a": "Sí. Primero el NDA mutuo y el acuerdo de subcontratación de marca blanca, y su MSP confirma por escrito que gestiona el dominio y qué puedo hacer."
+    },
+    {
+      "q": "¿Qué cuenta como remitente en el límite de 'hasta 8 remitentes' del precio DMARC?",
+      "a": "Cada servicio que envía correo con el dominio en la dirección del remitente: el proveedor de buzones, una herramienta de boletines, un CRM o sistema de facturación, un formulario web, etc."
+    },
+    {
+      "q": "¿Qué servicios de envío suelen aparecer al hacer el inventario del dominio de una empresa pequeña?",
+      "a": "Suele salir el proveedor de buzones más algunas plataformas que el cliente había olvidado. El cierre de demostración lista Microsoft 365, Mailchimp, un CRM de facturación y un formulario web, de un cliente ficticio."
+    },
+    {
+      "q": "¿Por qué empezar un proyecto DMARC en p=none en vez de ir directo a p=reject?",
+      "a": "p=none no cambia la entrega; solo pide a los receptores que envíen informes. Así veo todos los servicios que envían con el dominio antes de que una política pueda bloquear correo."
+    },
+    {
+      "q": "¿Qué es la etiqueta rua de un registro DMARC y a qué buzón deben llegar los informes?",
+      "a": "rua indica a dónde enviar los informes agregados diarios. En este proyecto van al buzón de informes de su MSP, o al mío solo si usted lo autoriza."
+    },
+    {
+      "q": "¿Hace falta otro registro DNS si los informes DMARC van a un dominio distinto del cliente?",
+      "a": "En general sí. Si la dirección rua está en otro dominio, ese dominio receptor debe publicar un registro TXT que lo autorice; si no, muchos receptores no envían allí los informes."
+    },
+    {
+      "q": "¿Qué significa pct=25 en una política DMARC de quarantine?",
+      "a": "Pide a los receptores aplicar quarantine a más o menos una cuarta parte de los mensajes que fallan DMARC. Es un primer paso suave antes de quarantine completo y luego reject."
+    },
+    {
+      "q": "¿Cómo decide cuándo un dominio está listo para la siguiente etapa de DMARC?",
+      "a": "Los informes tienen que mostrar que al menos el 98 % del correo legítimo pasa DMARC. Mientras no llegue, el dominio se queda en su etapa y sigo arreglando remitentes."
+    },
+    {
+      "q": "¿Qué es la alineación en DMARC y por qué SPF puede pasar mientras DMARC falla?",
+      "a": "DMARC exige que SPF o DKIM pasen para el mismo dominio que aparece en el remitente. Una plataforma puede pasar SPF con su propio dominio de rebote y fallar DMARC porque ese dominio no es el del cliente."
+    },
+    {
+      "q": "¿Por qué DKIM es más fiable que SPF cuando un correo se reenvía?",
+      "a": "Al reenviar, el mensaje sale de otro servidor y SPF suele fallar. La firma DKIM viaja con el mensaje y normalmente sobrevive si el contenido no cambia."
+    },
+    {
+      "q": "¿Qué le pasa a SPF cuando un dominio tiene demasiados include?",
+      "a": "SPF permite como máximo 10 consultas DNS. Si se pasa, los receptores dan un error permanente y SPF deja de ayudar a DMARC, por eso el proyecto deja el registro dentro de 10 consultas."
+    },
+    {
+      "q": "¿Cómo reduce las consultas de SPF sin quitar un remitente legítimo?",
+      "a": "Lo habitual es quitar los include de servicios que ya no envían y apoyarse en DKIM alineado en las plataformas que lo permiten. La decisión depende de lo que muestre el inventario."
+    },
+    {
+      "q": "¿Quién publica los registros DNS durante un proyecto DMARC de marca blanca?",
+      "a": "Quien tenga el acceso al DNS según nuestro acuerdo: su equipo o yo. En los dos casos le aviso de cada cambio antes de hacerlo."
+    },
+    {
+      "q": "¿Y si el DNS del cliente lo gestiona alguien fuera de mi MSP?",
+      "a": "El registro lo tiene que publicar quien tenga ese acceso. Yo preparo cada cambio y le aviso antes; su MSP decide cómo coordinarse con ese tercero."
+    },
+    {
+      "q": "¿Qué pasa si aparece un servicio de envío nuevo a mitad de la migración?",
+      "a": "Entra en el inventario y se le configura SPF o DKIM antes de que el dominio avance. La etapa espera hasta que el correo legítimo vuelva a pasar."
+    },
+    {
+      "q": "¿Qué trae el informe de cierre DMARC que entrega a mi MSP?",
+      "a": "Las etapas con sus fechas, cada remitente autorizado y cómo se autentica (SPF, DKIM o ambos) y notas de mantenimiento, todo con su logo, sus colores y sus datos de contacto."
+    },
+    {
+      "q": "¿Puedo ver una muestra del informe de cierre DMARC antes de contratar?",
+      "a": "Sí. La página enlaza un PDF hecho para un MSP ficticio, Caribe IT Partners (demo), y un cliente inventado, en inglés y en español."
+    },
+    {
+      "q": "¿Mi cliente verá su nombre en algún entregable de DMARC?",
+      "a": "No. Los informes llevan el logo, los colores y el contacto de su MSP, y mi nombre no aparece."
+    },
+    {
+      "q": "¿El cierre de DMARC puede ir en inglés para un cliente de Estados Unidos?",
+      "a": "Sí. Los entregables se escriben en español o en inglés, según lo que necesite su cliente."
+    },
+    {
+      "q": "¿Qué información tiene que darme mi MSP para empezar un proyecto DMARC?",
+      "a": "El dominio, quién aloja su DNS, el tenant de Microsoft 365 o Workspace si lo hay, los servicios que sabe que envían correo y su contacto para aprobar cambios."
+    },
+    {
+      "q": "¿Va a contactar al personal de mi cliente para saber qué herramientas envían correo?",
+      "a": "No sin su permiso. Las preguntas sobre remitentes desconocidos van a su equipo y usted decide si se las hace al cliente."
+    },
+    {
+      "q": "¿Cómo queda registrado en nuestro PSA el trabajo de un proyecto DMARC a precio fijo?",
+      "a": "Cada sesión de trabajo se anota contra un ticket en su PSA, así ve lo hecho aunque el precio por dominio sea fijo."
+    },
+    {
+      "q": "¿Cuánto tiempo se queda un dominio en p=none recogiendo informes DMARC?",
+      "a": "De dos a tres semanas de informes antes del primer paso de aplicación, para que aparezcan los remitentes mensuales u ocasionales."
+    },
+    {
+      "q": "¿Qué mantenimiento necesita un dominio después de llegar a DMARC p=reject?",
+      "a": "Todo servicio nuevo que envíe correo con el dominio debe configurarse con SPF o DKIM antes de empezar a enviar, y conviene seguir revisando los informes DMARC. El cierre lo deja por escrito."
+    },
+    {
+      "q": "¿DMARC p=reject detiene todos los correos de phishing que usan el nombre de mi cliente?",
+      "a": "No. Protege el dominio exacto. Los dominios parecidos y los correos que solo falsean el nombre visible no se bloquean con el DMARC del cliente."
+    },
+    {
+      "q": "¿La política DMARC del dominio principal cubre también sus subdominios?",
+      "a": "Por defecto, los subdominios sin registro DMARC propio siguen la política principal, y la etiqueta sp puede fijarles otra. El inventario muestra si algún subdominio envía correo."
+    },
+    {
+      "q": "¿Los dominios aparcados del cliente que nunca envían correo deberían tener DMARC?",
+      "a": "Es práctica habitual: un dominio que nunca envía puede publicar p=reject con un SPF que no autoriza a nadie, para que no se use en suplantaciones."
+    },
+    {
+      "q": "¿Qué diferencia hay entre los informes DMARC agregados y los forenses?",
+      "a": "Los agregados (rua) son resúmenes diarios de quién envió con el dominio y si pasó. Los forenses (ruf) son copias por mensaje que muchos proveedores no envían. El proyecto trabaja con los agregados."
+    },
+    {
+      "q": "¿Un proyecto DMARC de marca blanca necesita acceso al tenant de Microsoft 365 del cliente?",
+      "a": "Solo si Microsoft 365 envía correo del dominio y hay que activar DKIM allí. El acceso es una cuenta nominal con MFA, compartida por su gestor de contraseñas."
+    },
+    {
+      "q": "¿BIMI forma parte del proyecto DMARC de marca blanca?",
+      "a": "No, no está en el alcance. BIMI muestra el logo de la marca en algunos buzones y antes necesita el dominio con una política DMARC que se aplique, así que este proyecto es un paso previo."
+    },
+    {
+      "q": "¿Cómo es por dentro un registro DMARC?",
+      "a": "Es un registro TXT en _dmarc.sudominio que empieza con v=DMARC1 y fija la política (p=none, quarantine o reject), a dónde van los informes (rua) y etiquetas opcionales como pct y sp."
+    },
+    {
+      "q": "¿Cómo puede mi MSP explicarle a un cliente por qué su dominio necesita p=reject?",
+      "a": "Sin una política que se aplique, cualquiera puede enviar correo mostrando el dominio del cliente como remitente. p=reject pide a los servidores que reciben que rechacen los mensajes que fallan la comprobación."
+    },
+    {
+      "q": "¿Cuál es el primer paso de un proyecto DMARC después de firmar el NDA?",
+      "a": "Publicar p=none con la dirección rua apuntando al buzón de informes de su MSP, para que empiecen a llegar los informes mientras armo el inventario con su equipo."
+    },
+    {
+      "q": "¿Cambiar el DMARC afecta al correo que recibe mi cliente?",
+      "a": "No. El DMARC del cliente indica a otros servidores qué hacer con el correo que dice venir de él. El correo entrante lo maneja el filtrado del propio cliente."
+    },
+    {
+      "q": "¿Y si una plataforma legítima no puede firmar DKIM con el dominio del cliente?",
+      "a": "Entonces tiene que pasar SPF alineado. Si no puede ninguno de los dos, lo marco en el inventario antes de aplicar la política para que su MSP decida qué hacer con ese remitente."
+    },
+    {
+      "q": "¿Qué hace si los informes DMARC muestran que alguien suplanta el dominio en ese momento?",
+      "a": "Paro y aviso a su MSP por su canal urgente en menos de una hora dentro de mi horario, no toco las evidencias y sigo su plan de incidentes."
+    },
+    {
+      "q": "¿Cómo guarda los datos DMARC de mi cliente y cuándo se borran?",
+      "a": "En una carpeta del cliente cifrada y fuera de cualquier repositorio, y se borran 30 días después de cerrar la tarea."
+    },
+    {
+      "q": "¿Puede enviar el cierre de DMARC directamente a mi cliente?",
+      "a": "No. El informe va a su MSP y usted se lo envía a su cliente. No hablo con sus clientes salvo que usted me lo pida."
+    },
+    {
+      "q": "¿Una migración DMARC puede ser el primer proyecto del piloto de 10 horas?",
+      "a": "Sí. El piloto (US$400) está pensado para un primer proyecto real, y una migración DMARC es uno de los servicios que puede cubrir. El NDA se firma antes de cualquier acceso."
+    },
+    {
+      "q": "¿En qué zona horaria trabaja para coordinar los cambios DNS?",
+      "a": "Santo Domingo, UTC-4 todo el año, de lunes a viernes de 08:00 a 18:00. Los cambios se planifican dentro de ese horario con su equipo."
+    },
+    {
+      "q": "¿Qué diferencia hay entre tener DMARC en p=none y no tener registro DMARC?",
+      "a": "Con p=none recibe informes de quién envía con el dominio. Sin registro no hay política ni informes, así que no ve suplantaciones ni remitentes mal configurados."
+    },
+    {
+      "q": "¿Se tocan los registros MX durante una migración DMARC?",
+      "a": "No. DMARC, SPF y DKIM van en registros TXT o CNAME. Los MX, que dirigen el correo entrante, no forman parte del proyecto."
+    },
+    {
+      "q": "¿El proyecto DMARC de marca blanca incluye escaneos activos de la red del cliente?",
+      "a": "No. El trabajo usa registros DNS e informes DMARC. Nunca se hacen escaneos ni pruebas activas sin autorización escrita."
+    },
+    {
+      "q": "¿Llegar a p=reject significa que el correo de mi cliente cumple una ley?",
+      "a": "No. p=reject es un control técnico del dominio. No prometo el cumplimiento de ninguna ley o norma, y esto no es asesoría legal."
+    },
+    {
+      "q": "¿Dónde puedo ver un caso público del método DMARC que usa?",
+      "a": "La página enlaza P2, un laboratorio DMARC público que muestra el método de inventario de remitentes y políticas por etapas."
+    },
+    {
+      "q": "¿Puedo contratar DMARC junto con una revisión de Microsoft 365 para el mismo cliente?",
+      "a": "Sí. Son productos separados: US$250 por dominio el DMARC y US$200 por tenant la revisión de Microsoft 365, cada uno con su página y su pago."
+    }
+  ],
+  "/white-label-microsoft-365-review/": [
+    {
+      "q": "What does a white-label Microsoft 365 security review deliver to my MSP?",
+      "a": "A report with your logo that marks each control as met, pending or not met, plus a list of numbered priorities to fix. It covers one tenant of up to 50 users for US$200."
+    },
+    {
+      "q": "Is the US$200 Microsoft 365 review priced per tenant or per user?",
+      "a": "Per tenant, for tenants of up to 50 users. It is a one-time payment."
+    },
+    {
+      "q": "Can I resell the Microsoft 365 review to my clients under my MSP's brand?",
+      "a": "Yes. US$200 is a wholesale price; you set your own price and the report goes out with your logo, colors and contact details."
+    },
+    {
+      "q": "Why do you refuse a global admin account for a Microsoft 365 review?",
+      "a": "Because the review only reads. A named account with read roles and MFA is enough, and it limits what could go wrong if that account were ever misused."
+    },
+    {
+      "q": "What is the difference between the Global Reader and Security Reader roles in Microsoft 365?",
+      "a": "Global Reader can view most admin settings without changing them. Security Reader adds read access to security reports and policies. The review asks for both, read-only."
+    },
+    {
+      "q": "How should my MSP share the review account's credentials with you?",
+      "a": "Only through your password manager. Never by email, chat, SMS or screenshot. If a password arrives by chat, I don't use it and ask for it to be rotated."
+    },
+    {
+      "q": "What happens to the review account after the Microsoft 365 review ends?",
+      "a": "I ask your MSP to remove the access and note it in the ticket. Accounts are named, never shared, and kept with the least privilege needed."
+    },
+    {
+      "q": "How does the review check MFA coverage in a tenant?",
+      "a": "It looks at MFA for each user and at conditional access policies, and lists the accounts still pending so you can enroll them."
+    },
+    {
+      "q": "Why should a small tenant have two or fewer global admins?",
+      "a": "Every global admin can change everything, so each extra one is another account an attacker could target. The review checks for 2 or fewer, on accounts separate from daily use."
+    },
+    {
+      "q": "Why are forwarding rules to external domains a red flag in Microsoft 365?",
+      "a": "An attacker who gets into a mailbox often creates a rule that quietly copies mail outside. The review lists external forwarding and transport rules so you can confirm each one."
+    },
+    {
+      "q": "What is the unified audit log and why does the review check it?",
+      "a": "It records user and admin activity across Microsoft 365 services. If it is off, there is little to investigate after an incident, so the review checks that it is enabled."
+    },
+    {
+      "q": "What are 'anyone' links in SharePoint and OneDrive, and why do they matter?",
+      "a": "They are sharing links that work for whoever has the URL, without signing in. The review checks whether they are restricted; the demo report suggests limiting them to 30 days or turning them off."
+    },
+    {
+      "q": "Does the Microsoft 365 review look at Safe Links and Safe Attachments?",
+      "a": "Yes. It checks the anti-phishing, Safe Links and Safe Attachments policies, where the client's licenses include them."
+    },
+    {
+      "q": "Does the review check whether my client's Microsoft 365 backups work?",
+      "a": "It checks whether mailbox and OneDrive backups have been tested. A backup that has never been restored is marked as pending."
+    },
+    {
+      "q": "What does 'pending' mean in the Microsoft 365 review report?",
+      "a": "The control is partly in place or still needs a step, such as one account without MFA or a backup never tested. 'Not met' means it is missing."
+    },
+    {
+      "q": "Who fixes the problems the Microsoft 365 review finds?",
+      "a": "Your MSP decides. Fixes are approved by you in a separate work order; I can do them with hours, a block or a retainer, or your team can."
+    },
+    {
+      "q": "How are the priorities in the Microsoft 365 report ordered?",
+      "a": "They are numbered so your team knows what to do first. In the demo report, enrolling MFA on a pending account comes before limiting sharing links and testing a restore."
+    },
+    {
+      "q": "Can I see a sample white-label Microsoft 365 review report?",
+      "a": "Yes. The page links a PDF made for a fictitious MSP, Caribe IT Partners (demo), with an invented client, in English and Spanish."
+    },
+    {
+      "q": "Is the Microsoft 365 review the same as Microsoft Secure Score?",
+      "a": "No. Secure Score is Microsoft's own scoring inside the tenant. This review is a short list of checks read by a person and written up as a report with priorities, under your brand."
+    },
+    {
+      "q": "What if my client's tenant has more than 50 users?",
+      "a": "The US$200 price covers tenants of up to 50 users. For a larger tenant, ask before ordering so we can agree on the scope."
+    },
+    {
+      "q": "Do you need access to my client's users' mailboxes to do the review?",
+      "a": "No. The review reads tenant settings and policies with read roles; it does not need to open anyone's mail."
+    },
+    {
+      "q": "Will my client notice anything while the Microsoft 365 review is running?",
+      "a": "No changes are made, so users should not notice anything. Your MSP decides whether to tell the client before or after."
+    },
+    {
+      "q": "What does my MSP have to confirm before you review a client's tenant?",
+      "a": "In writing, that you manage that tenant and what is authorized: read-only for the review. That confirmation stays with your MSP."
+    },
+    {
+      "q": "Can the review report be in Spanish for a client in Spain?",
+      "a": "Yes. Deliverables are written in English or Spanish, with your logo and contact details."
+    },
+    {
+      "q": "Does my client see your name on the Microsoft 365 review?",
+      "a": "No. The report is signed by your MSP and my name does not appear."
+    },
+    {
+      "q": "Can the Microsoft 365 review findings go into the client's cyber-insurance questionnaire?",
+      "a": "They can help: MFA, admins, backups and the audit log are common insurer questions. Answering the questionnaire is a different product, the insurance evidence pack."
+    },
+    {
+      "q": "How do you export evidence from a tenant without write access?",
+      "a": "With read-only connectors that only make GET requests, from the public P4 project. Nothing in the tenant is changed."
+    },
+    {
+      "q": "How often should a small business repeat a Microsoft 365 security review?",
+      "a": "There is no fixed rule. Many MSPs repeat it after big changes, such as new admins or a new sharing setup, or once a year. Each review is a separate order."
+    },
+    {
+      "q": "Does the Microsoft 365 review cover Google Workspace tenants too?",
+      "a": "No. This product is for Microsoft 365. Google Workspace is not part of its scope."
+    },
+    {
+      "q": "What happens if the review finds signs that a mailbox has been compromised?",
+      "a": "I stop, warn your MSP through its urgent channel within one hour in my working hours, leave the evidence untouched and follow your incident plan."
+    },
+    {
+      "q": "How do you keep my client's tenant data and when do you delete it?",
+      "a": "In an encrypted client folder outside any repository, deleted 30 days after the task is closed."
+    },
+    {
+      "q": "Can I order the Microsoft 365 review for several client tenants at once?",
+      "a": "Yes, each tenant is its own US$200 order. For a steady flow of reviews, the page's estimator shows whether an hours block or a retainer suits you better."
+    },
+    {
+      "q": "How do I pay for a white-label Microsoft 365 review?",
+      "a": "With the Creem checkout link on the page. Creem is the merchant of record and issues the invoice for the purchase."
+    },
+    {
+      "q": "What should we sign before you get read access to a client tenant?",
+      "a": "The mutual NDA and the white-label subcontractor agreement. Your client relationship, contract and insurance stay with your MSP."
+    },
+    {
+      "q": "Why does conditional access matter if every user already has MFA?",
+      "a": "Conditional access decides when MFA is asked and can block risky sign-ins or legacy protocols. Per-user MFA alone leaves those decisions out, so the review looks at both."
+    },
+    {
+      "q": "Can a white-label Microsoft 365 review help my MSP win a new client?",
+      "a": "It can be a concrete first deliverable for a prospect: a short report with your logo and clear priorities. Whether it wins the client depends on your sale."
+    },
+    {
+      "q": "Does the review include the client's Teams and SharePoint settings?",
+      "a": "It includes external sharing and 'anyone' links, which affect SharePoint and OneDrive files. Other Teams settings are not in the listed checks."
+    },
+    {
+      "q": "How is the time spent on a Microsoft 365 review recorded?",
+      "a": "Each session is logged against a ticket in your PSA, with a note of what was checked."
+    },
+    {
+      "q": "What hours are you available to discuss the Microsoft 365 findings?",
+      "a": "Monday to Friday, 08:00 to 18:00 in Santo Domingo (UTC-4). There is no 24/7 coverage."
+    },
+    {
+      "q": "Can the Microsoft 365 review be my first project in the 10-hour pilot?",
+      "a": "Yes. The pilot (US$400) is for a first real project, and a tenant review fits it. The NDA is signed before any access."
+    },
+    {
+      "q": "Does a 'met' result in the review mean the tenant is secure?",
+      "a": "No. It means that control was in place on the day of the review. The report documents a point in time and is not a promise of security or compliance."
+    },
+    {
+      "q": "Why do separate admin accounts matter in a small Microsoft 365 tenant?",
+      "a": "If an admin reads email and browses with the same account, a phishing click can hand over full control. A separate admin account keeps daily risk away from admin rights."
+    },
+    {
+      "q": "Can the review spot old protocols like POP, IMAP or basic SMTP auth still in use?",
+      "a": "It checks legacy authentication, which covers sign-ins that skip modern authentication and MFA. Any still allowed are listed for you to decide on."
+    },
+    {
+      "q": "Will you contact my client to ask about a setting found in the review?",
+      "a": "Not without your permission. Questions go to your team, and you decide whether to ask the client."
+    },
+    {
+      "q": "What is the difference between this review and a penetration test?",
+      "a": "A pentest actively tries to break in. This review only reads settings with read-only roles. Active tests are never done without written authorization and are not part of this product."
+    },
+    {
+      "q": "What happens after the Microsoft 365 report is delivered?",
+      "a": "Your MSP reviews it, sends it to the client and decides which priorities to fix. Fixes go in a separate work order, and you ask your team to remove my access."
+    },
+    {
+      "q": "Are external sharing settings risky for a small business on Microsoft 365?",
+      "a": "They can be if files are shared with links anyone can open, because those links travel in email and chats. The review shows the current setting so the client can choose."
+    },
+    {
+      "q": "Is the review useful if my client only has a few Business Basic licenses?",
+      "a": "Yes, the core checks such as MFA, admins, forwarding, legacy authentication and sharing apply to any tenant. Some policies, like Safe Links, depend on the licenses the client has."
+    },
+    {
+      "q": "Does this review promise that my client meets a security framework?",
+      "a": "No. It documents what was found on the day of the review. I don't promise compliance with any law or standard, and this is not legal advice."
+    },
+    {
+      "q": "Do you need the client's Microsoft 365 license list for the review?",
+      "a": "It helps, because some checks such as Safe Links and Safe Attachments depend on the licenses. With read roles I can usually see them in the tenant myself."
+    }
+  ],
+  "/es/revision-microsoft-365-marca-blanca/": [
+    {
+      "q": "¿Qué entrega a mi MSP una revisión de seguridad de Microsoft 365 de marca blanca?",
+      "a": "Un informe con su logo que marca cada control como cumplido, pendiente o no cumplido, más una lista de prioridades numeradas para arreglar. Cubre un tenant de hasta 50 usuarios por US$200."
+    },
+    {
+      "q": "¿La revisión de Microsoft 365 de US$200 se cobra por tenant o por usuario?",
+      "a": "Por tenant, para tenants de hasta 50 usuarios. Es un pago único."
+    },
+    {
+      "q": "¿Puedo revender la revisión de Microsoft 365 a mis clientes con la marca de mi MSP?",
+      "a": "Sí. US$200 es precio mayorista; usted pone su precio y el informe sale con su logo, sus colores y sus datos de contacto."
+    },
+    {
+      "q": "¿Por qué no acepta una cuenta de administrador global para revisar Microsoft 365?",
+      "a": "Porque la revisión solo lee. Basta una cuenta nominal con roles de lectura y MFA, y así se limita lo que podría pasar si esa cuenta se usara mal."
+    },
+    {
+      "q": "¿Qué diferencia hay entre los roles Global Reader y Security Reader de Microsoft 365?",
+      "a": "Global Reader puede ver casi toda la configuración de administración sin cambiarla. Security Reader añade lectura de informes y directivas de seguridad. La revisión pide los dos, en solo lectura."
+    },
+    {
+      "q": "¿Cómo debe compartir mi MSP las credenciales de la cuenta de revisión?",
+      "a": "Solo por su gestor de contraseñas. Nunca por correo, chat, SMS ni captura. Si una contraseña llega por chat, no la uso y pido que se cambie."
+    },
+    {
+      "q": "¿Qué pasa con la cuenta de revisión cuando termina la revisión de Microsoft 365?",
+      "a": "Pido a su MSP que retire el acceso y lo dejo anotado en el ticket. Las cuentas son nominales, nunca compartidas y con el mínimo privilegio necesario."
+    },
+    {
+      "q": "¿Cómo comprueba la revisión la cobertura de MFA en un tenant?",
+      "a": "Mira el MFA de cada usuario y las directivas de acceso condicional, y lista las cuentas que siguen pendientes para que usted las inscriba."
+    },
+    {
+      "q": "¿Por qué un tenant pequeño debería tener dos administradores globales o menos?",
+      "a": "Cada administrador global puede cambiarlo todo, así que cada uno de más es otra cuenta que un atacante puede buscar. La revisión comprueba que sean 2 o menos, en cuentas separadas de las de uso diario."
+    },
+    {
+      "q": "¿Por qué las reglas de reenvío a dominios externos son una señal de alerta en Microsoft 365?",
+      "a": "Quien entra en un buzón suele crear una regla que copia el correo hacia fuera sin que se note. La revisión lista los reenvíos externos y las reglas de transporte para que usted confirme cada uno."
+    },
+    {
+      "q": "¿Qué es el registro de auditoría unificado y por qué lo revisa?",
+      "a": "Registra la actividad de usuarios y administradores en los servicios de Microsoft 365. Si está apagado, después de un incidente hay poco que investigar, por eso la revisión comprueba que esté activo."
+    },
+    {
+      "q": "¿Qué son los enlaces 'cualquiera' de SharePoint y OneDrive y por qué importan?",
+      "a": "Son enlaces que funcionan para quien tenga la URL, sin iniciar sesión. La revisión mira si están limitados; el informe de demostración sugiere limitarlos a 30 días o desactivarlos."
+    },
+    {
+      "q": "¿La revisión de Microsoft 365 mira Safe Links y Safe Attachments?",
+      "a": "Sí. Revisa las directivas antiphishing, Safe Links y Safe Attachments, cuando las licencias del cliente las incluyen."
+    },
+    {
+      "q": "¿La revisión comprueba si funcionan las copias de seguridad de Microsoft 365 del cliente?",
+      "a": "Comprueba si las copias de buzones y OneDrive se han probado. Una copia que nunca se ha restaurado queda marcada como pendiente."
+    },
+    {
+      "q": "¿Qué significa 'pendiente' en el informe de la revisión de Microsoft 365?",
+      "a": "El control está a medias o le falta un paso, como una cuenta sin MFA o una copia nunca probada. 'No cumplido' significa que falta."
+    },
+    {
+      "q": "¿Quién arregla los problemas que encuentra la revisión de Microsoft 365?",
+      "a": "Lo decide su MSP. Los arreglos los aprueba usted en otra orden de trabajo; puedo hacerlos con horas, un bloque o un retainer, o puede hacerlos su equipo."
+    },
+    {
+      "q": "¿Cómo se ordenan las prioridades del informe de Microsoft 365?",
+      "a": "Van numeradas para que su equipo sepa qué hacer primero. En el informe de demostración, inscribir MFA en una cuenta pendiente va antes que limitar enlaces y probar una restauración."
+    },
+    {
+      "q": "¿Puedo ver un informe de muestra de la revisión de Microsoft 365 de marca blanca?",
+      "a": "Sí. La página enlaza un PDF hecho para un MSP ficticio, Caribe IT Partners (demo), con un cliente inventado, en español y en inglés."
+    },
+    {
+      "q": "¿La revisión de Microsoft 365 es lo mismo que Microsoft Secure Score?",
+      "a": "No. Secure Score es la puntuación de Microsoft dentro del tenant. Esta revisión es una lista corta de controles que lee una persona y redacta como informe con prioridades, con su marca."
+    },
+    {
+      "q": "¿Y si el tenant de mi cliente tiene más de 50 usuarios?",
+      "a": "El precio de US$200 cubre tenants de hasta 50 usuarios. Si es más grande, pregunte antes de contratar para acordar el alcance."
+    },
+    {
+      "q": "¿Necesita acceso a los buzones de los usuarios del cliente para hacer la revisión?",
+      "a": "No. La revisión lee la configuración y las directivas del tenant con roles de lectura; no necesita abrir el correo de nadie."
+    },
+    {
+      "q": "¿Mi cliente notará algo mientras se hace la revisión de Microsoft 365?",
+      "a": "No se hace ningún cambio, así que los usuarios no deberían notar nada. Su MSP decide si avisa al cliente antes o después."
+    },
+    {
+      "q": "¿Qué tiene que confirmar mi MSP antes de que revise el tenant de un cliente?",
+      "a": "Por escrito, que gestiona ese tenant y qué está autorizado: solo lectura para la revisión. Esa confirmación la guarda su MSP."
+    },
+    {
+      "q": "¿El informe de la revisión puede ir en inglés para un cliente de Estados Unidos?",
+      "a": "Sí. Los entregables se escriben en español o en inglés, con su logo y sus datos de contacto."
+    },
+    {
+      "q": "¿Mi cliente ve su nombre en la revisión de Microsoft 365?",
+      "a": "No. El informe va firmado por su MSP y mi nombre no aparece."
+    },
+    {
+      "q": "¿Los hallazgos de la revisión de Microsoft 365 sirven para el cuestionario del seguro cibernético del cliente?",
+      "a": "Pueden ayudar: MFA, administradores, copias y el registro de auditoría son preguntas habituales de las aseguradoras. Responder el cuestionario es otro producto, el paquete de evidencias para seguro."
+    },
+    {
+      "q": "¿Cómo exporta evidencias de un tenant sin permisos de escritura?",
+      "a": "Con conectores de solo lectura que solo hacen peticiones GET, del proyecto público P4. No se cambia nada en el tenant."
+    },
+    {
+      "q": "¿Cada cuánto debería repetir una empresa pequeña la revisión de seguridad de Microsoft 365?",
+      "a": "No hay una regla fija. Muchos MSP la repiten tras cambios grandes, como nuevos administradores o otra configuración de uso compartido, o una vez al año. Cada revisión es un pedido aparte."
+    },
+    {
+      "q": "¿La revisión de Microsoft 365 también sirve para tenants de Google Workspace?",
+      "a": "No. Este producto es para Microsoft 365. Google Workspace no entra en su alcance."
+    },
+    {
+      "q": "¿Qué pasa si la revisión encuentra indicios de que un buzón está comprometido?",
+      "a": "Paro, aviso a su MSP por su canal urgente en menos de una hora dentro de mi horario, no toco las evidencias y sigo su plan de incidentes."
+    },
+    {
+      "q": "¿Cómo guarda los datos del tenant de mi cliente y cuándo los borra?",
+      "a": "En una carpeta del cliente cifrada y fuera de cualquier repositorio, que se borra 30 días después de cerrar la tarea."
+    },
+    {
+      "q": "¿Puedo pedir la revisión de Microsoft 365 para varios tenants de clientes a la vez?",
+      "a": "Sí, cada tenant es un pedido de US$200. Si va a pedir revisiones seguidas, la calculadora de la página le dice si le conviene más un bloque de horas o un retainer."
+    },
+    {
+      "q": "¿Cómo pago una revisión de Microsoft 365 de marca blanca?",
+      "a": "Con el enlace de pago de Creem de la página. Creem es el comercio registrado y emite la factura de la compra."
+    },
+    {
+      "q": "¿Qué debemos firmar antes de que tenga acceso de lectura a un tenant de un cliente?",
+      "a": "El NDA mutuo y el acuerdo de subcontratación de marca blanca. La relación con el cliente, el contrato y el seguro siguen siendo de su MSP."
+    },
+    {
+      "q": "¿Por qué importa el acceso condicional si todos los usuarios ya tienen MFA?",
+      "a": "El acceso condicional decide cuándo se pide MFA y puede bloquear inicios de sesión de riesgo o protocolos heredados. El MFA por usuario no cubre esas decisiones, por eso la revisión mira las dos cosas."
+    },
+    {
+      "q": "¿Una revisión de Microsoft 365 de marca blanca puede ayudar a mi MSP a ganar un cliente nuevo?",
+      "a": "Puede ser un primer entregable concreto para un posible cliente: un informe corto con su logo y prioridades claras. Que lo gane depende de su venta."
+    },
+    {
+      "q": "¿La revisión incluye la configuración de Teams y SharePoint del cliente?",
+      "a": "Incluye el uso compartido externo y los enlaces 'cualquiera', que afectan a archivos de SharePoint y OneDrive. Otros ajustes de Teams no están en la lista de controles."
+    },
+    {
+      "q": "¿Cómo se registra el tiempo dedicado a una revisión de Microsoft 365?",
+      "a": "Cada sesión se anota contra un ticket en su PSA, con una nota de lo revisado."
+    },
+    {
+      "q": "¿En qué horario está disponible para comentar los hallazgos de Microsoft 365?",
+      "a": "De lunes a viernes, de 08:00 a 18:00 en Santo Domingo (UTC-4). No hay cobertura 24/7."
+    },
+    {
+      "q": "¿La revisión de Microsoft 365 puede ser mi primer proyecto del piloto de 10 horas?",
+      "a": "Sí. El piloto (US$400) es para un primer proyecto real y una revisión de tenant encaja. El NDA se firma antes de cualquier acceso."
+    },
+    {
+      "q": "¿Un resultado 'cumplido' en la revisión significa que el tenant es seguro?",
+      "a": "No. Significa que ese control estaba en su sitio el día de la revisión. El informe documenta un momento y no es una promesa de seguridad ni de cumplimiento."
+    },
+    {
+      "q": "¿Por qué importan las cuentas de administrador separadas en un tenant pequeño de Microsoft 365?",
+      "a": "Si un administrador lee correo y navega con la misma cuenta, un clic en un phishing puede entregar el control total. Una cuenta de administración aparte separa el riesgo diario de los permisos de administrador."
+    },
+    {
+      "q": "¿La revisión detecta protocolos antiguos como POP, IMAP o SMTP con autenticación básica?",
+      "a": "Revisa la autenticación heredada, que cubre los inicios de sesión que saltan la autenticación moderna y el MFA. Los que sigan permitidos quedan listados para que usted decida."
+    },
+    {
+      "q": "¿Va a contactar a mi cliente para preguntar por un ajuste encontrado en la revisión?",
+      "a": "No sin su permiso. Las preguntas van a su equipo y usted decide si se las hace al cliente."
+    },
+    {
+      "q": "¿Qué diferencia hay entre esta revisión y una prueba de penetración?",
+      "a": "Una prueba de penetración intenta entrar de forma activa. Esta revisión solo lee la configuración con roles de lectura. Las pruebas activas nunca se hacen sin autorización escrita y no forman parte de este producto."
+    },
+    {
+      "q": "¿Qué pasa después de entregar el informe de Microsoft 365?",
+      "a": "Su MSP lo revisa, se lo envía al cliente y decide qué prioridades arreglar. Los arreglos van en otra orden de trabajo y usted pide a su equipo que retire mi acceso."
+    },
+    {
+      "q": "¿Es arriesgado el uso compartido externo para una empresa pequeña en Microsoft 365?",
+      "a": "Puede serlo si los archivos se comparten con enlaces que cualquiera puede abrir, porque esos enlaces viajan por correo y chats. La revisión muestra el ajuste actual para que el cliente decida."
+    },
+    {
+      "q": "¿Sirve la revisión si mi cliente solo tiene unas pocas licencias Business Basic?",
+      "a": "Sí, los controles básicos como MFA, administradores, reenvíos, autenticación heredada y uso compartido aplican a cualquier tenant. Algunas directivas, como Safe Links, dependen de las licencias del cliente."
+    },
+    {
+      "q": "¿Esta revisión promete que mi cliente cumple un marco de seguridad?",
+      "a": "No. Documenta lo encontrado el día de la revisión. No prometo cumplimiento de ninguna ley o norma, y esto no es asesoría legal."
+    },
+    {
+      "q": "¿Necesita la lista de licencias de Microsoft 365 del cliente para la revisión?",
+      "a": "Ayuda, porque algunos controles como Safe Links y Safe Attachments dependen de las licencias. Con los roles de lectura normalmente puedo verlas yo en el tenant."
+    }
+  ],
+  "/white-label-attack-surface-report/": [
+    {
+      "q": "What is a white-label attack surface report for an MSP client?",
+      "a": "A monthly report of what a client exposes on the public internet, such as subdomains, certificates, DNS and mail protections, delivered with your MSP's logo so you can send it as your own."
+    },
+    {
+      "q": "Is the US$40 surface report charged per client or per domain?",
+      "a": "Per client, per month. It is a monthly subscription paid through Creem."
+    },
+    {
+      "q": "Can I resell the monthly surface report at a higher price under my brand?",
+      "a": "Yes. US$40 is a wholesale price; you choose what to charge your client, and the report carries your logo."
+    },
+    {
+      "q": "What does 'passive' mean in a passive attack surface report?",
+      "a": "It means I only read information that is already public, like certificate logs, DNS records and the headers a website sends. Nothing is sent to the client's systems to probe them."
+    },
+    {
+      "q": "Why do Certificate Transparency logs reveal a client's subdomains?",
+      "a": "Public TLS certificates are recorded in open logs, and each one lists the names it covers. Subdomains a client forgot, like a staging site, often show up there."
+    },
+    {
+      "q": "Does the surface report warn before a client's TLS certificate expires?",
+      "a": "Expiry dates come from public certificates, so an upcoming expiry shows up as a finding. In the demo report, a certificate expiring in 9 days is listed as high severity."
+    },
+    {
+      "q": "How does the month-to-month diff in the surface report work?",
+      "a": "Each month's findings are compared with the previous month. The report shows which findings are new and which were resolved, so your client sees progress."
+    },
+    {
+      "q": "What browser protections does the surface report check on a client's website?",
+      "a": "Security headers the site sends, such as HSTS, which tells browsers to use HTTPS only. The demo report flags a new subdomain without HSTS."
+    },
+    {
+      "q": "Does the surface report check SPF, DKIM and DMARC every month?",
+      "a": "Yes, mail protections are part of the passive review, read from public DNS. Moving a domain to DMARC p=reject is a separate product."
+    },
+    {
+      "q": "Why does the report compare findings with the CISA KEV catalog?",
+      "a": "KEV lists vulnerabilities known to be exploited in the wild, so a match is a strong reason to act first. It helps your client prioritize instead of reading a long list."
+    },
+    {
+      "q": "What is a dangling DNS record and why does the report flag it?",
+      "a": "A DNS record that still points to a service that no longer exists. Someone could claim that service and serve content on the client's subdomain. The demo report shows one removed."
+    },
+    {
+      "q": "Who needs to authorize the monthly surface report for a client?",
+      "a": "The end client, in writing. Your MSP keeps that authorization, and no domain is reviewed without it."
+    },
+    {
+      "q": "Why ask for written authorization if the review is only passive?",
+      "a": "Because the report is about a specific company and its systems. Written authorization keeps it clear that the review was requested by the owner."
+    },
+    {
+      "q": "Can I see a sample of the white-label monthly report?",
+      "a": "Yes. The page links a PDF made for a fictitious MSP, Caribe IT Partners (demo), and an invented client. It also includes DMARC and Microsoft 365 data from the other services."
+    },
+    {
+      "q": "Why does the sample monthly report show DMARC and Microsoft 365 data?",
+      "a": "The sample shows a client that also has DMARC and Microsoft 365 work. Those sections come from the other services; the US$40 product is the passive surface report."
+    },
+    {
+      "q": "How is each finding presented in the surface report?",
+      "a": "With a severity, the finding in plain words and the next step. Resolved findings stay visible for a month so the client sees what was closed."
+    },
+    {
+      "q": "Who sends the monthly surface report to my client?",
+      "a": "Your MSP. I deliver it to you with your logo and you send it to your client. I don't contact your clients unless you ask me to."
+    },
+    {
+      "q": "Can the monthly surface report be delivered in Spanish?",
+      "a": "Yes. Reports are written in English or Spanish, depending on your client."
+    },
+    {
+      "q": "Will my client see your name or company on the surface report?",
+      "a": "No. It goes out with your MSP's name, logo and contact details only."
+    },
+    {
+      "q": "Is a passive surface report the same as a vulnerability scan?",
+      "a": "No. A vulnerability scanner sends traffic to the client's systems to test them. This report only reads public information, so it finds less but needs no access and touches nothing."
+    },
+    {
+      "q": "What can a passive report not see that an internal assessment would?",
+      "a": "Anything not public: internal servers, patch levels behind the firewall, user accounts and endpoint settings. The report says its method so nobody mistakes it for a full assessment."
+    },
+    {
+      "q": "Do you need any access to my client's systems for the surface report?",
+      "a": "No. It uses only public information, so no account, VPN or agent is needed. What is needed is the client's written authorization."
+    },
+    {
+      "q": "Which tool produces the white-label surface report?",
+      "a": "The method of P11, a public project for passive external monitoring linked from the page. The output is rebranded with your MSP's logo."
+    },
+    {
+      "q": "What does my MSP do when the report lists a high-severity finding?",
+      "a": "Your team or your client fixes it, or you hand it to me as hours. The report gives the next step; the next month's diff shows whether it was resolved."
+    },
+    {
+      "q": "Can a new subdomain appearing in the report be a problem?",
+      "a": "It can be: a staging or test site may be public by mistake and lack protections. The report flags it so you can confirm with your client whether it should be public."
+    },
+    {
+      "q": "How do I cancel the monthly surface report for a client?",
+      "a": "Through Creem, which manages the subscription. The site terms say monthly plans cancel with 30 days' notice and months already started are not refunded."
+    },
+    {
+      "q": "Can I add the surface report for only some of my MSP's clients?",
+      "a": "Yes. It is per client, so you subscribe only the clients you want."
+    },
+    {
+      "q": "How does the surface report help an MSP justify its monthly fee?",
+      "a": "It gives your client a regular written record of what is exposed and what was fixed, under your brand. How you use it in your pricing is up to your MSP."
+    },
+    {
+      "q": "Does the surface report include port scans of my client's IP addresses?",
+      "a": "No port scans and no active tests. Those are never done without written authorization and are not part of this product."
+    },
+    {
+      "q": "What happens if the surface report reveals an active incident?",
+      "a": "I warn your MSP through its urgent channel within one hour during my working hours, leave the evidence alone and follow your incident plan."
+    },
+    {
+      "q": "Does a clean surface report mean my client is safe from attacks?",
+      "a": "No. It documents what was publicly visible at a point in time. It is not a promise of security or compliance."
+    },
+    {
+      "q": "Can the surface report go to my client's cyber insurer?",
+      "a": "Your MSP can share it if it helps. Answering the insurer's questionnaire with evidence is a separate product, the insurance evidence pack."
+    },
+    {
+      "q": "What information do you need to set up the surface report for a new client?",
+      "a": "The client's domains, the written authorization your MSP keeps, and your logo, colors and contact for the report."
+    },
+    {
+      "q": "What brand details do you need to put my MSP's logo on the report?",
+      "a": "An SVG logo, your brand color and your contact details. If your color is too light for text, it is darkened so the report stays readable."
+    },
+    {
+      "q": "How do you store the monthly scan history for each client?",
+      "a": "In an encrypted client folder outside any repository. Data is deleted 30 days after the task is closed."
+    },
+    {
+      "q": "Why should a small business care about its external attack surface?",
+      "a": "Attackers start with what is public: forgotten subdomains, expired certificates, weak mail settings. Seeing that list each month helps a small company close easy openings."
+    },
+    {
+      "q": "What is the difference between an attack surface report and a DMARC project?",
+      "a": "The surface report watches what is public every month. The DMARC project is a one-time migration of one domain to p=reject. They are separate products with separate prices."
+    },
+    {
+      "q": "Is the white-label surface report useful for clients without a website?",
+      "a": "It still reviews their domain's DNS and mail protections, which matter for any company that sends email. With fewer public services, the report is shorter."
+    },
+    {
+      "q": "Does my client have to install anything for the surface report?",
+      "a": "No. There is no agent or software to install, because the report only reads public information about the client's domains."
+    },
+    {
+      "q": "Does the surface report need to be signed off by my MSP before the client sees it?",
+      "a": "Yes, it comes to you first. You decide what to send and when, since the relationship with the client stays with your MSP."
+    },
+    {
+      "q": "What should we sign before you start monthly reports for our clients?",
+      "a": "The mutual NDA and the white-label subcontractor agreement, and your MSP keeps each end client's written authorization."
+    },
+    {
+      "q": "Can I combine the surface report with hours for fixing what it finds?",
+      "a": "Yes. Fixes can go in hourly work, a 20-hour block or a retainer; the estimator on the main page shows which fits your monthly volume."
+    },
+    {
+      "q": "What does a missing HSTS header mean for a client's website?",
+      "a": "Without HSTS, a browser may first try plain HTTP, which leaves room for downgrade attacks on unsafe networks. Adding it tells browsers to use HTTPS only for that site."
+    },
+    {
+      "q": "Is US$40 a month enough for a full security assessment of a client?",
+      "a": "No, and it is not meant to be one. It is a passive monthly view of what is public. Deeper work, like a Microsoft 365 review, is a separate product."
+    },
+    {
+      "q": "Can the surface report cover several domains of the same client?",
+      "a": "It is priced per client. If a client has many domains, mention it before subscribing so the scope is clear."
+    },
+    {
+      "q": "Can I try the surface report on one client before adding more?",
+      "a": "Yes. Since it is per client and monthly, you can start with one and add others later."
+    },
+    {
+      "q": "Does the surface report store screenshots or copies of my client's website?",
+      "a": "No copies of the site are part of the report. It records findings from public sources such as certificates, DNS and HTTP headers."
+    },
+    {
+      "q": "How do you count the hours spent on monthly surface reports?",
+      "a": "The report is a fixed monthly price per client. Like all work for your MSP, each session is still noted against a ticket in your PSA."
+    },
+    {
+      "q": "Why would an MSP outsource monthly external reports instead of doing them in-house?",
+      "a": "Because they are recurring, detailed work that rarely fits a busy week. Outsourcing at a fixed price per client keeps them going while your team handles tickets."
+    },
+    {
+      "q": "Can I pause the surface report for a client who stops working with my MSP?",
+      "a": "Yes. Cancel that client's subscription in Creem; under the site terms monthly plans end with 30 days' notice. The client's data is deleted 30 days after the task closes."
+    }
+  ],
+  "/es/informe-superficie-ataque-marca-blanca/": [
+    {
+      "q": "¿Qué es un informe de superficie de ataque de marca blanca para un cliente de un MSP?",
+      "a": "Un informe mensual de lo que un cliente expone en internet, como subdominios, TLS, DNS y protecciones del correo, entregado con el logo de su MSP para que lo envíe como propio."
+    },
+    {
+      "q": "¿El informe de superficie de US$40 se cobra por cliente o por dominio?",
+      "a": "Por cliente y por mes. Es una suscripción mensual que se paga con Creem."
+    },
+    {
+      "q": "¿Puedo revender el informe mensual de superficie a un precio mayor con mi marca?",
+      "a": "Sí. US$40 es precio mayorista; usted decide cuánto cobra a su cliente y el informe lleva su logo."
+    },
+    {
+      "q": "¿Qué significa 'pasivo' en un informe pasivo de superficie de ataque?",
+      "a": "Que solo leo información que ya es pública, como los registros de Certificate Transparency, el DNS y las cabeceras que envía una web. No se envía nada a los sistemas del cliente para sondearlos."
+    },
+    {
+      "q": "¿Por qué los registros de Certificate Transparency revelan los subdominios de un cliente?",
+      "a": "Cada TLS público queda anotado en registros abiertos y cada uno lista los nombres que cubre. Ahí suelen aparecer subdominios olvidados, como un sitio de pruebas."
+    },
+    {
+      "q": "¿El informe de superficie avisa antes de que caduque el TLS de la web de un cliente?",
+      "a": "Las fechas de caducidad salen de los registros públicos de TLS, así que una caducidad próxima aparece como hallazgo. En el informe de demostración, un TLS que caduca en 9 días figura con gravedad alta."
+    },
+    {
+      "q": "¿Cómo funciona la comparación mes a mes del informe de superficie?",
+      "a": "Los hallazgos de cada mes se comparan con los del mes anterior. El informe muestra cuáles son nuevos y cuáles se resolvieron, así su cliente ve el avance."
+    },
+    {
+      "q": "¿Qué protecciones del navegador revisa el informe de superficie en la web de un cliente?",
+      "a": "Las cabeceras de seguridad que envía el sitio, como HSTS, que indica a los navegadores usar solo HTTPS. El informe de demostración marca un subdominio nuevo sin HSTS."
+    },
+    {
+      "q": "¿El informe de superficie revisa SPF, DKIM y DMARC cada mes?",
+      "a": "Sí, las protecciones del correo forman parte de la revisión pasiva y se leen del DNS público. Llevar un dominio a DMARC p=reject es otro producto."
+    },
+    {
+      "q": "¿Por qué el informe compara los hallazgos con el catálogo KEV de CISA?",
+      "a": "KEV lista vulnerabilidades que se sabe que se están explotando, así que una coincidencia es una buena razón para actuar primero. Ayuda a su cliente a priorizar en vez de leer una lista larga."
+    },
+    {
+      "q": "¿Qué es un registro DNS colgante y por qué lo marca el informe?",
+      "a": "Un registro DNS que sigue apuntando a un servicio que ya no existe. Alguien podría reclamar ese servicio y publicar contenido en el subdominio del cliente. El informe de demostración muestra uno eliminado."
+    },
+    {
+      "q": "¿Quién tiene que autorizar el informe mensual de superficie de un cliente?",
+      "a": "El cliente final, por escrito. Su MSP guarda esa autorización y no se revisa ningún dominio sin ella."
+    },
+    {
+      "q": "¿Por qué pedir autorización escrita si la revisión es solo pasiva?",
+      "a": "Porque el informe trata de una empresa concreta y de sus sistemas. La autorización escrita deja claro que la revisión la pidió el dueño."
+    },
+    {
+      "q": "¿Puedo ver una muestra del informe mensual de marca blanca?",
+      "a": "Sí. La página enlaza un PDF hecho para un MSP ficticio, Caribe IT Partners (demo), y un cliente inventado. También trae datos de DMARC y Microsoft 365 de los otros servicios."
+    },
+    {
+      "q": "¿Por qué la muestra del informe mensual trae datos de DMARC y Microsoft 365?",
+      "a": "La muestra es de un cliente que también tiene trabajo de DMARC y Microsoft 365. Esas secciones salen de los otros servicios; el producto de US$40 es el informe pasivo de superficie."
+    },
+    {
+      "q": "¿Cómo se presenta cada hallazgo en el informe de superficie?",
+      "a": "Con su gravedad, el hallazgo en palabras sencillas y el siguiente paso. Los resueltos se muestran ese mes para que el cliente vea lo que se cerró."
+    },
+    {
+      "q": "¿Quién envía el informe mensual de superficie a mi cliente?",
+      "a": "Su MSP. Yo se lo entrego con su logo y usted se lo envía a su cliente. No contacto a sus clientes salvo que usted me lo pida."
+    },
+    {
+      "q": "¿El informe mensual de superficie se puede entregar en inglés?",
+      "a": "Sí. Los informes se escriben en español o en inglés, según su cliente."
+    },
+    {
+      "q": "¿Mi cliente verá su nombre o su empresa en el informe de superficie?",
+      "a": "No. Sale solo con el nombre, el logo y el contacto de su MSP."
+    },
+    {
+      "q": "¿Un informe pasivo de superficie es lo mismo que un escaneo de vulnerabilidades?",
+      "a": "No. Un escáner de vulnerabilidades envía tráfico a los sistemas del cliente para probarlos. Este informe solo lee información pública, así que encuentra menos pero no necesita acceso ni toca nada."
+    },
+    {
+      "q": "¿Qué no puede ver un informe pasivo que sí vería una evaluación interna?",
+      "a": "Todo lo que no es público: servidores internos, parches detrás del firewall, cuentas de usuario y configuración de equipos. El informe explica su método para que nadie lo confunda con una evaluación completa."
+    },
+    {
+      "q": "¿Necesita algún acceso a los sistemas de mi cliente para el informe de superficie?",
+      "a": "No. Usa solo información pública, así que no hace falta cuenta, VPN ni agente. Lo que sí hace falta es la autorización escrita del cliente."
+    },
+    {
+      "q": "¿Con qué herramienta se hace el informe de superficie de marca blanca?",
+      "a": "Con el método de P11, un proyecto público de vigilancia externa pasiva enlazado en la página. La salida se rehace con el logo de su MSP."
+    },
+    {
+      "q": "¿Qué hace mi MSP cuando el informe trae un hallazgo de gravedad alta?",
+      "a": "Lo arregla su equipo o su cliente, o me lo pasa como horas. El informe da el siguiente paso y la comparación del mes siguiente muestra si se resolvió."
+    },
+    {
+      "q": "¿Que aparezca un subdominio nuevo en el informe puede ser un problema?",
+      "a": "Puede serlo: un sitio de pruebas puede estar público por error y sin protecciones. El informe lo marca para que usted confirme con su cliente si debe ser público."
+    },
+    {
+      "q": "¿Cómo cancelo el informe mensual de superficie de un cliente?",
+      "a": "Por Creem, que gestiona la suscripción. Los términos del sitio dicen que los planes mensuales se cancelan con 30 días de aviso y que no se devuelven los meses ya empezados."
+    },
+    {
+      "q": "¿Puedo añadir el informe de superficie solo para algunos clientes de mi MSP?",
+      "a": "Sí. Es por cliente, así que suscribe solo a los clientes que quiera."
+    },
+    {
+      "q": "¿Cómo ayuda el informe de superficie a un MSP a justificar su cuota mensual?",
+      "a": "Da a su cliente un registro escrito y regular de lo que está expuesto y de lo que se arregló, con su marca. Cómo lo use en sus precios lo decide su MSP."
+    },
+    {
+      "q": "¿El informe de superficie incluye escaneos de puertos de las IP de mi cliente?",
+      "a": "Ni escaneos de puertos ni pruebas activas. Nunca se hacen sin autorización escrita y no forman parte de este producto."
+    },
+    {
+      "q": "¿Qué pasa si el informe de superficie revela un incidente en curso?",
+      "a": "Aviso a su MSP por su canal urgente en menos de una hora dentro de mi horario, no toco las evidencias y sigo su plan de incidentes."
+    },
+    {
+      "q": "¿Un informe de superficie limpio significa que mi cliente está a salvo de ataques?",
+      "a": "No. Documenta lo que era visible en público en un momento dado. No es una promesa de seguridad ni de cumplimiento."
+    },
+    {
+      "q": "¿El informe de superficie puede ir a la aseguradora cibernética de mi cliente?",
+      "a": "Su MSP puede compartirlo si le sirve. Responder el cuestionario de la aseguradora con evidencias es otro producto, el paquete de evidencias para seguro."
+    },
+    {
+      "q": "¿Qué información necesita para preparar el informe de superficie de un cliente nuevo?",
+      "a": "Los dominios del cliente, la autorización escrita que guarda su MSP y su logo, sus colores y su contacto para el informe."
+    },
+    {
+      "q": "¿Qué datos de marca necesita para poner el logo de mi MSP en el informe?",
+      "a": "Un logo en SVG, su color de marca y sus datos de contacto. Si su color es demasiado claro para texto, se oscurece para que el informe se lea bien."
+    },
+    {
+      "q": "¿Cómo guarda el historial mensual de cada cliente?",
+      "a": "En una carpeta del cliente cifrada y fuera de cualquier repositorio. Los datos se borran 30 días después de cerrar la tarea."
+    },
+    {
+      "q": "¿Por qué debería importarle a una empresa pequeña su superficie de ataque externa?",
+      "a": "Los atacantes empiezan por lo público: subdominios olvidados, TLS caducados, correo mal configurado. Ver esa lista cada mes ayuda a una empresa pequeña a cerrar puertas fáciles."
+    },
+    {
+      "q": "¿Qué diferencia hay entre un informe de superficie de ataque y un proyecto DMARC?",
+      "a": "El informe de superficie vigila cada mes lo que es público. El proyecto DMARC es una migración única de un dominio a p=reject. Son productos distintos con precios distintos."
+    },
+    {
+      "q": "¿Sirve el informe de superficie de marca blanca para clientes sin sitio web?",
+      "a": "Sigue revisando el DNS y las protecciones del correo de su dominio, que importan a toda empresa que envía correo. Con menos servicios públicos, el informe es más corto."
+    },
+    {
+      "q": "¿Mi cliente tiene que instalar algo para el informe de superficie?",
+      "a": "No. No hay agente ni programa que instalar, porque el informe solo lee información pública de los dominios del cliente."
+    },
+    {
+      "q": "¿Mi MSP tiene que revisar el informe de superficie antes de que lo vea el cliente?",
+      "a": "Sí, le llega a usted primero. Usted decide qué envía y cuándo, porque la relación con el cliente sigue siendo de su MSP."
+    },
+    {
+      "q": "¿Qué debemos firmar antes de que empiece los informes mensuales de nuestros clientes?",
+      "a": "El NDA mutuo y el acuerdo de subcontratación de marca blanca, y su MSP guarda la autorización escrita de cada cliente final."
+    },
+    {
+      "q": "¿Puedo combinar el informe de superficie con horas para arreglar lo que encuentra?",
+      "a": "Sí. Los arreglos pueden ir por horas, en un bloque de 20 horas o en un retainer; la calculadora de la página principal muestra cuál le conviene según su volumen."
+    },
+    {
+      "q": "¿Qué significa que la web de un cliente no tenga la cabecera HSTS?",
+      "a": "Sin HSTS, el navegador puede intentar primero HTTP sin cifrar, lo que deja margen a ataques de degradación en redes poco seguras. Añadirla indica al navegador que use solo HTTPS en ese sitio."
+    },
+    {
+      "q": "¿US$40 al mes alcanzan para una evaluación de seguridad completa de un cliente?",
+      "a": "No, y no pretende serlo. Es una vista mensual y pasiva de lo público. El trabajo más profundo, como una revisión de Microsoft 365, es otro producto."
+    },
+    {
+      "q": "¿El informe de superficie puede cubrir varios dominios del mismo cliente?",
+      "a": "Se cobra por cliente. Si un cliente tiene muchos dominios, dígalo antes de suscribirlo para que el alcance quede claro."
+    },
+    {
+      "q": "¿Puedo probar el informe de superficie con un cliente antes de añadir más?",
+      "a": "Sí. Como es por cliente y mensual, puede empezar con uno y añadir otros después."
+    },
+    {
+      "q": "¿El informe de superficie guarda capturas o copias de la web de mi cliente?",
+      "a": "El informe no incluye copias del sitio. Anota hallazgos de fuentes públicas como los registros de Certificate Transparency, el DNS y las cabeceras HTTP."
+    },
+    {
+      "q": "¿Cómo cuenta las horas dedicadas a los informes mensuales de superficie?",
+      "a": "El informe tiene un precio fijo por cliente y mes. Como todo el trabajo para su MSP, cada sesión se anota igualmente contra un ticket en su PSA."
+    },
+    {
+      "q": "¿Por qué un MSP subcontrataría los informes externos mensuales en vez de hacerlos él mismo?",
+      "a": "Porque son un trabajo recurrente y detallado que pocas veces cabe en una semana llena. Subcontratarlos a precio fijo por cliente los mantiene al día mientras su equipo atiende tickets."
+    },
+    {
+      "q": "¿Puedo dar de baja el informe de superficie de un cliente que deja mi MSP?",
+      "a": "Sí. Cancele la suscripción de ese cliente en Creem; según los términos del sitio, los planes mensuales terminan con 30 días de aviso. Los datos del cliente se borran 30 días después de cerrar la tarea."
+    }
   ]
 }

@@ -15,7 +15,7 @@ MSP = json.loads((ROOT / "plantillas" / "msp-demo.json").read_text(encoding="utf
 DATOS = json.loads((ROOT / "plantillas" / "datos-demo.json").read_text(encoding="utf-8"))
 
 # Pares texto/fondo de web/site.css (claro y oscuro). Mínimo 4.5:1 (WCAG 1.4.3).
-PARES = {"texto": ("#14171c", "#f5f4ef"), "apagado": ("#454c56", "#ffffff"), "apagado en papel": ("#454c56", "#f5f4ef"), "enlace": ("#0b6458", "#f5f4ef"),
+PARES = {"texto": ("#14171c", "#f3f5f7"), "apagado": ("#454c56", "#ffffff"), "apagado en papel": ("#454c56", "#f3f5f7"), "enlace": ("#0b6458", "#f3f5f7"),
          "enlace en tarjeta": ("#0b6458", "#ffffff"), "peligro": ("#a3201a", "#ffffff"), "héroe": ("#e8edf2", "#0c1420"), "héroe apagado": ("#b7c3cf", "#0c1420"),
          "franja apagado": ("#b7c3cf", "#131d2b"), "franja ámbar": ("#f4b740", "#131d2b"), "registro ámbar": ("#f4b740", "#0c1420"), "botón": ("#0c1420", "#f4b740"),
          "oscuro texto": ("#eef1f4", "#0c1420"), "oscuro texto tarjeta": ("#eef1f4", "#131d2b"), "oscuro apagado": ("#c0c9d2", "#131d2b"),

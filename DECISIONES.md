@@ -31,3 +31,7 @@
 | White-label insurance evidence pack · per tenant | US$350 | https://www.creem.io/payment/prod_66oJDSPtcJbZ3RKEbYpdkm |
 | White-label surface report · per client | US$40/mes | https://www.creem.io/payment/prod_5bhMcCYW1t4lBnjvP38xzt |
 
+
+## 2026-12-04 · Páginas por producto
+
+- Páginas propias para DMARC, revisión de Microsoft 365 e informe de superficie (EN/ES), generadas en `scripts/build_site.py`. El paquete de evidencias para seguro **no** tiene página: el repo solo lo describe en una línea y una página exigiría inventar alcance (brief de aprendizajes de reels, punto C).
