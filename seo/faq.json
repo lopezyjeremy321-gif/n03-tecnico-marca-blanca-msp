@@ -1,0 +1,18 @@
+{
+  "/": [
+    {"q": "How much does a white-label remote technician cost per hour for a small MSP?", "a": "US$40 per hour for tickets and small jobs. A 20-hour block valid for 90 days is US$750, and a retainer of up to 45 hours a month starts at US$1,500 per month. These are wholesale prices, so you resell at your own price."},
+    {"q": "How much does it cost an MSP to take a client domain to DMARC p=reject under its own brand?", "a": "US$250 per domain with up to 8 senders, delivered with your logo. It covers the sender inventory, SPF and DKIM fixes and a staged move from p=none to p=reject."},
+    {"q": "What does a white-label Microsoft 365 tenant review check, and how much is it?", "a": "US$200 per tenant for up to 50 users, done read-only. It looks at MFA gaps, admins, external forwarding, legacy auth and sharing, with a report and fix plan in your format."},
+    {"q": "How fast do you respond to tickets in our PSA, and what are your hours?", "a": "Normal tickets get a first response within 4 working hours and urgent tickets within 1 hour during my hours. I work Monday to Friday, 08:00 to 18:00 Santo Domingo time, with no 24/7 coverage."},
+    {"q": "Have you used ConnectWise, Datto, NinjaOne, Kaseya or HaloPSA in production?", "a": "Not in production yet. I learn your PSA/RMM during the first block, on my own time; day to day I work with Microsoft 365, Exchange Online, Linux and Windows servers, Docker, AWS and DNS and mail security."},
+    {"q": "What does our MSP need to set up before you start, and how do you handle credentials?", "a": "A mutual NDA and a subcontractor agreement come first, then a named account with MFA in your tools. Credentials go only through your password manager, never by chat or email."}
+  ],
+  "/es/": [
+    {"q": "¿Cuánto cuesta por hora un técnico remoto de marca blanca para un MSP pequeño?", "a": "US$40 la hora para tickets y trabajos pequeños. Un bloque de 20 horas válido 90 días cuesta US$750, y un retainer de hasta 45 horas al mes empieza en US$1.500 al mes. Son precios mayoristas: usted revende al precio que quiera."},
+    {"q": "¿Cuánto le cuesta a un MSP llevar el dominio de un cliente a DMARC p=reject con su propia marca?", "a": "US$250 por dominio con hasta 8 remitentes, entregado con su logo. Incluye el inventario de remitentes, los arreglos de SPF y DKIM y el paso por etapas de p=none a p=reject."},
+    {"q": "¿Qué revisa la revisión de marca blanca de un tenant de Microsoft 365 y cuánto cuesta?", "a": "US$200 por tenant hasta 50 usuarios, en solo lectura. Revisa MFA pendiente, administradores, reenvío externo, autenticación heredada y uso compartido, con informe y plan de arreglos en su formato."},
+    {"q": "¿En cuánto tiempo responde los tickets en nuestro PSA y cuál es su horario?", "a": "Los tickets normales tienen primera respuesta en 4 horas laborables y los urgentes en 1 hora dentro de mi horario. Trabajo de lunes a viernes, de 08:00 a 18:00 hora de Santo Domingo, sin cobertura 24/7."},
+    {"q": "¿Ha usado ConnectWise, Datto, NinjaOne, Kaseya o HaloPSA en producción?", "a": "Todavía no en producción. Aprendo su PSA/RMM durante el primer bloque, en mi tiempo; a diario trabajo con Microsoft 365, Exchange Online, servidores Linux y Windows, Docker, AWS y seguridad de DNS y correo."},
+    {"q": "¿Qué tiene que preparar nuestro MSP antes de empezar y cómo maneja las credenciales?", "a": "Primero un NDA mutuo y un acuerdo de subcontratación, y después una cuenta nominal con MFA en sus herramientas. Las credenciales van solo por su gestor de contraseñas, nunca por chat ni correo."}
+  ]
+}
