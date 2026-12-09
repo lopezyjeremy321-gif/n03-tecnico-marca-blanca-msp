@@ -10,7 +10,7 @@
 **Asunto:** White-label DMARC and M365 reviews for {{msp}}'s clients
 > Hi {{nombre}}, I'm a technician in the Dominican Republic (same hours as New York most of the year). Small MSPs use me as a white-label technical arm for the projects that never fit in the week: DMARC to p=reject, Microsoft 365 reviews, monthly external attack-surface reports and cyber-insurance evidence — delivered with your logo, logged against your tickets.
 > Sample deliverables with a fictitious MSP's brand: {{url}}/msp-partners/ · Wholesale prices on the page, and a 10-hour pilot for US$400.
-> If it's not a fit, reply "no" and I won't write again. — Jeremy López · Jeiperd Solutions · [postal address] · Santo Domingo, DR
+> If it's not a fit, reply "no" and I won't write again. — Jeremy López · Jeiperd Solutions · Calle María Teresa Mirabal, Santo Domingo Este 11802, República Dominicana · Santo Domingo, DR
 
 ## EE. UU. · LinkedIn (nota de conexión, ≤300 caracteres)
 > Hi {{nombre}} — I work as a white-label technician for small MSPs (DMARC, M365 reviews, external reports, insurance evidence), US Eastern hours. Happy to connect; samples at {{url}}/msp-partners/
@@ -19,7 +19,7 @@
 **Asunto:** Técnico de marca blanca para los proyectos que no caben en la semana de {{msp}}
 > Hola, {{nombre}}: soy técnico en República Dominicana y trabajo para MSPs pequeños como su brazo técnico con su marca: migraciones DMARC a p=reject, revisiones de Microsoft 365, informes mensuales de superficie externa y evidencias para el seguro cibernético. Cubro de 13:00 a 23:00 hora de Madrid en invierno, así que sus tardes y noches tienen técnico.
 > Muestras con la marca de un MSP ficticio y precios: {{url}}/es/socios-msp/ · Piloto de 10 horas por US$400.
-> Si no le interesa, responda «no» y no vuelvo a escribirle. — Jeremy López · Jeiperd Solutions · [dirección]
+> Si no le interesa, responda «no» y no vuelvo a escribirle. — Jeremy López · Jeiperd Solutions · Calle María Teresa Mirabal, Santo Domingo Este 11802, República Dominicana
 
 ## Comunidades de MSPs
 - Leer y **cumplir las reglas** de cada comunidad (muchas prohíben la autopromoción fuera de hilos concretos). Primero aportar respuestas técnicas útiles (DMARC, M365) durante 2–3 semanas sin enlazar nada.
