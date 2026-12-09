@@ -1,5 +1,8 @@
 # N3 · Técnico de marca blanca para MSPs (EE. UU. y España)
 
+> **¿Lo quieres hecho en tu negocio?** Este repositorio es la demo de un servicio de Jeiperd Solutions:
+> [Técnico de marca blanca e informes de seguridad pasiva para MSP, desde $40/hora](https://jeiperd-servicios.vercel.app/es/msp-marca-blanca/) · [English](https://jeiperd-servicios.vercel.app/msp-white-label/)
+
 Negocio listo para vender: Jeremy trabaja como brazo técnico de MSPs pequeños, **con la marca del MSP**. Migraciones DMARC, revisiones de Microsoft 365, informes mensuales de superficie de ataque, evidencias para el seguro cibernético y tickets N1/N2, de lunes a viernes de 08:00 a 18:00 (UTC-4).
 
 Página: https://n03-tecnico-marca-blanca-msp.vercel.app/es/socios-msp/ · English: https://n03-tecnico-marca-blanca-msp.vercel.app/msp-partners/
